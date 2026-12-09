@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>苗栗縣巨足登山協會115年會刊</title>
+<style>
+:root{
+  --forest:#1d6b43; --deep:#123d28; --leaf:#4fa36b;
+  --sun:#f2a33a; --sun-soft:#fde2b2;
+  --paper:#fffaf0; --cream:#f4ecd8; --ink:#2a2a26; --mute:#6d6a5e;
+  --line:#e4d9bf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#d9d1bd;overflow:hidden}
+body{
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  font-size:16px;line-height:1.85;color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+/* 字型統一：全書只使用同一組字型與字級；僅標題改變大小 */
+.book{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;background:var(--paper);overflow:hidden;box-shadow:0 0 30px rgba(0,0,0,.18)}
+.topbar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:linear-gradient(var(--deep),rgba(18,61,40,.92));color:#fff;font-size:13px}
+.topbar .name{font-weight:500;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%}
+.topbar button{all:unset;cursor:pointer;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13px}
+.page{position:absolute;inset:0;padding-top:calc(env(safe-area-inset-top,0px) + 46px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 46px);background:var(--paper);transform:translateX(100%);opacity:0;transition:transform .42s cubic-bezier(.2,.7,.2,1),opacity .3s;visibility:hidden;overflow:hidden}
+.page.active{transform:translateX(0);opacity:1;visibility:visible;z-index:5}
+.page.prev{transform:translateX(-30%);opacity:0}
+.scroll{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 20px 40px}
+.footbar{position:absolute;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:8px 14px calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(255,250,240,.96);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.footbar button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;background:var(--forest);color:#fff;font-size:13px}
+.footbar button[disabled]{opacity:.3;cursor:default}
+.progress{position:absolute;left:0;top:0;height:3px;background:var(--sun);z-index:21;width:0;transition:width .3s}
+.tap{position:absolute;top:60px;bottom:60px;width:22%;z-index:10}
+.tap.l{left:0}.tap.r{right:0}
+
+/* 標題與文字 */
+h1.t-main{font-size:26px;line-height:1.35;color:var(--deep);font-weight:700;letter-spacing:.02em;margin-bottom:6px}
+h2.t-sub{font-size:19px;line-height:1.45;color:var(--forest);font-weight:700;margin:22px 0 8px;padding-left:10px;border-left:4px solid var(--sun)}
+h3.t-h3{font-size:16px;color:var(--deep);font-weight:700;margin:16px 0 4px}
+.kicker{font-size:13px;color:var(--mute);letter-spacing:.06em;margin-bottom:10px}
+p{margin:0 0 .9em;text-align:justify}
+.lead{font-size:17px;color:var(--deep);border-left:3px solid var(--leaf);padding:4px 0 4px 12px;margin-bottom:14px;background:linear-gradient(90deg,rgba(79,163,107,.09),transparent)}
+ol.num,ul.dot{padding-left:1.4em;margin:0 0 1em}
+ol.num li{margin-bottom:.35em}
+ul.dot li{margin-bottom:.35em}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+.sec-tag{display:inline-block;font-size:12px;letter-spacing:.1em;color:#fff;background:var(--forest);padding:2px 10px;border-radius:999px;margin-bottom:10px}
+.center{text-align:center}
+.spacer{height:12px}
+.sticker{display:inline-block;background:var(--sun-soft);color:var(--deep);padding:2px 10px;border-radius:8px;font-size:14px;margin:2px 4px 2px 0}
+
+/* 表格 */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px -4px 14px;border-radius:12px;border:1px solid var(--line);background:#fff}
+table.t{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55;table-layout:auto}
+table.t th{background:var(--forest);color:#fff;font-weight:500;padding:6px 4px;text-align:center}
+table.t td{border-top:1px solid var(--line);padding:5px 2px;text-align:center;vertical-align:middle;word-break:break-all}
+table.t tr:nth-child(even) td{background:#fbf7ec}
+table.t td.l{text-align:left}
+table.t td.nw{white-space:nowrap;word-break:normal;font-size:11px;letter-spacing:-.03em}
+table.t.wide{min-width:0}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.gal img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:12px;box-shadow:0 4px 10px rgba(18,61,40,.14)}
+.act{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.act .act-h{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--mute)}
+.act .lvl{background:var(--sun);color:var(--deep);border-radius:6px;padding:0 8px;font-weight:700}
+.act .no{color:var(--forest);font-weight:700}
+.act h3{font-size:16px;color:var(--deep);margin:6px 0 6px;line-height:1.5}
+.act dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;line-height:1.6}
+.act dt{color:var(--mute);white-space:nowrap}
+.act dd{margin:0}
+
+/* 照片與圖說 */
+figure{margin:12px 0 16px}
+figure img{width:100%;display:block;border-radius:14px;box-shadow:0 6px 16px rgba(18,61,40,.15)}
+figure figcaption{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.6}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.photo-pair figure{margin:0}
+.photo-pair img{box-shadow:0 4px 10px rgba(18,61,40,.12)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card.sun{background:var(--sun-soft);border-color:#f0c77f}
+.card.leaf{background:#eef7f0;border-color:#c6e3cf}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.badge{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+
+/* 封面 */
+.cover{background:linear-gradient(180deg,#0f3523 0%,#1d6b43 55%,#3e9a63 100%);color:#fff;padding:0}
+.cover .scroll{padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;height:100%}
+.cover .sky{position:absolute;inset:0;background:url(img/summit.jpg) center/cover no-repeat;opacity:.22}
+.cover .mtn{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;display:block}
+.cover .inner{position:relative;z-index:2;padding:24px 22px 150px}
+.seal{width:150px;height:150px;border-radius:50%;border:4px solid var(--sun);overflow:hidden;margin:0 auto 22px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.seal img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.cover .org{font-size:22px;letter-spacing:.14em;font-weight:700;color:#fff}
+.cover .yr{display:inline-block;margin:16px 0 6px;font-size:40px;font-weight:700;color:var(--sun);letter-spacing:.06em}
+.cover .ttl{font-size:20px;letter-spacing:.2em;color:#fff}
+.cover .meta{margin-top:16px;font-size:13px;opacity:.85;letter-spacing:.06em}
+.cover .tag{display:inline-block;margin-top:14px;background:var(--sun);color:var(--deep);border-radius:999px;padding:4px 14px;font-size:13px}
+
+/* 章節分隔頁 */
+.divider{background:#0f3523;color:#fff}
+.divider .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.38}
+.divider .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,53,35,.25),rgba(15,53,35,.92))}
+.divider .scroll{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:110px}
+.divider .big{font-size:34px;font-weight:700;letter-spacing:.1em;line-height:1.3;color:#fff}
+.divider .en{font-size:13px;letter-spacing:.2em;color:var(--sun);margin-bottom:8px}
+.divider .desc{margin-top:14px;font-size:15px;opacity:.9}
+.divider .mtn{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;z-index:1}
+
+/* 目錄 */
+.toc-list{list-style:none}
+.toc-list li{border-bottom:1px dashed var(--line)}
+.toc-list a{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;color:var(--ink);text-decoration:none;cursor:pointer}
+.toc-list a:active{background:var(--sun-soft)}
+.toc-list .pg{color:var(--forest);font-size:14px;white-space:nowrap}
+.toc-group{font-size:14px;color:#fff;background:var(--forest);border-radius:8px;padding:4px 12px;margin:18px 0 4px;display:inline-block}
+
+/* 目錄彈出 */
+.sheet{position:absolute;inset:0;z-index:30;background:rgba(10,30,20,.5);display:none}
+.sheet.open{display:block}
+.sheet .panel{position:absolute;left:0;right:0;top:0;bottom:0;background:var(--paper);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 30px}
+.sheet .close{all:unset;cursor:pointer;float:right;padding:4px 12px;border-radius:999px;background:var(--forest);color:#fff;font-size:13px}
+.sheet .panel .toc-list a{font-size:15px}
+
+.pgfoot{display:block;text-align:center;font-size:12px;color:var(--mute);margin-top:18px;letter-spacing:.1em}
+.dark .scroll{color:#fff}
+.hl-ink{color:var(--deep)}
+.mt-0{margin-top:0}
+table.t td.num,table.t th.num{white-space:nowrap;word-break:normal;font-size:11px;letter-spacing:-.03em;padding-left:1px;padding-right:1px}
+.dt,.no{white-space:nowrap}
+
+.nm{white-space:nowrap;display:inline-block}
+.nms .nm{margin-right:.55em}
+.ng{display:grid;gap:5px 6px;margin:6px 0 4px}.ng.c3{grid-template-columns:repeat(3,1fr)}.ng .nm{display:block}
+.pairs .pr{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:baseline;padding:5px 0;border-bottom:1px dashed #e8cf9c}.pairs .pr:last-child{border-bottom:0}
+.pairs .pr i{font-style:normal;color:#c98a1a}.pairs .pr b{min-width:3.6em;text-align:right;color:var(--forest)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.kv .it{display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px dashed #b9d9c3}.kv .it b{color:var(--forest);white-space:nowrap}
+.rk .r1{display:grid;grid-template-columns:3.4em 1fr auto;gap:8px;padding:5px 0;border-bottom:1px dashed #e8cf9c;align-items:baseline}.rk .r1:last-child{border-bottom:0}.rk .r1 i{font-style:normal;color:var(--mute)}.rk .r1 b{color:var(--forest)}
+.rk .r1:not(:has(i)){grid-template-columns:1fr auto}
+table.t td.nm1{white-space:nowrap;word-break:normal}
+table.t.fin td,table.t.fin th{border-left:1px solid var(--line)}
+table.t.fin td:first-child,table.t.fin th:first-child{border-left:0}
+table.t.fin td.r{text-align:right;padding-right:7px;font-variant-numeric:tabular-nums}
+table.t.fin.in th:nth-child(n+2){background:#2f7a52}
+table.t.fin.out th:nth-child(n+2){background:#a65a2b}
+table.t.fin tr.tot td{background:#eef7f0;border-top:2px solid var(--forest)}
+table.t.fin td.r.num{font-size:12px;letter-spacing:0}
+table.t.tech th:nth-child(3){background:#2f7a52}table.t.tech th:nth-child(4){background:#a65a2b}
+table.t.tech td:nth-child(3){background:#f1f8f3}table.t.tech td:nth-child(4){background:#fdf3ec}
+table.t.tech td:nth-child(5){font-weight:600}
+.gal.g10{grid-template-columns:1fr 1fr;gap:6px}.gal.g10 img{aspect-ratio:4/3;border-radius:8px;object-position:center 35%}
+h1.t-main.sm{font-size:24px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="book" id="book">
+  <div class="progress" id="progress"></div>
+  <div class="topbar">
+    <span class="name" id="topname">苗栗縣巨足登山協會｜115年會刊</span>
+    <button id="tocBtn" aria-label="目錄">目錄</button>
+  </div>
+  <div class="tap l" id="tapL"></div>
+  <div class="tap r" id="tapR"></div>
+  <div class="sheet" id="sheet"><div class="panel"><button class="close" id="sheetClose">關閉</button><h2 class="t-sub" style="margin-top:34px">目錄</h2><ul class="toc-list" id="tocList"></ul></div></div>
+
+  <!-- 封面 -->
+  <section class="page cover" data-sec="封面" data-title="封面" data-toc="no">
+    <div class="scroll">
+      <div class="sky"></div>
+      <div class="inner">
+        <div class="seal"><img src="img/logo.jpg" alt="苗栗縣巨足登山協會會徽"></div>
+        <div class="org">苗栗縣巨足登山協會</div>
+        <div><span class="yr">115</span></div>
+        <div class="ttl">年 度 會 刊</div>
+        <div class="meta">第 23 屆 ｜ 2026 ｜ 會員大會特刊</div>
+        <span class="tag">山林有情，感恩有你</span>
+      </div>
+      <svg class="mtn" viewBox="0 0 480 170" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 170 L90 74 L160 122 L250 38 L340 112 L420 62 L480 102 L480 170Z" fill="#0f3523" opacity=".9"/>
+        <path d="M0 170 L120 104 L200 142 L300 92 L400 132 L480 112 L480 170Z" fill="#123d28"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 目錄 -->
+  <section class="page" data-sec="目錄" data-title="目錄" data-toc="no">
+    <div class="scroll">
+      <div class="kicker">CONTENTS</div>
+      <h1 class="t-main">目錄</h1>
+      <p class="note">點選任一項目即可直接翻到該頁。左右滑動可翻頁。</p>
+      <ul class="toc-list" id="tocPage"></ul>
+    </div>
+  </section>
+
+<section class="page" data-sec="菁英領航" data-title="會歌樂譜">
+    <div class="scroll">
+      <div class="sec-tag">菁英領航</div>
+      <h1 class="t-main">會歌</h1>
+      <figure>
+        <img src="img/score.jpg" alt="巨足會歌樂譜">
+        <figcaption>會歌樂譜</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="page" data-sec="菁英領航" data-title="巨足登山協會 緣起">
+    <div class="scroll">
+      <div class="sec-tag">菁英領航</div>
+      <h1 class="t-main">巨足登山協會 緣起</h1>
+      <ol class="num">
+        <li>民國72年巨足登山隊由一群愛山的朋友們成立，由陳水生先生擔任第一任隊長。</li>
+        <li>由歷任的隊長及幹部們，熱心義務的參與，以及各隊員的支持，隊務蒸蒸日上，隊員們的向心力更為凝聚。</li>
+        <li>歷屆隊長姓名如下：1_陳水生 2_劉錦德 3_賴啟良 4_陳貴生 5_陳源成 6_李國燦 7_彭清德 8_黃文彥 9_謝錦同 10_謝江松 11_溫新發 12_張清山 13_方燦居 14_翁福元 15_莊宗銘 16_趙正山</li>
+        <li>民國88年9月20日巨足隊幹部集合在隊長趙正山家開幹部會議，臨時動議中提出成立協會事宜，經熱列討論，達成共識決議由賴啟良先生擔任籌備會總幹事，蒐集相關資料及準備事宜。</li>
+        <li>民國88年9月26日徐忠文先生完成36人的發起人簽名。</li>
+        <li>民國88年9月29日賴啟良先生、蔡明從先生完成草案及相關資料匯整。</li>
+        <li>感謝自然生態學會與自強游泳協會協助提供成立的經驗。</li>
+        <li>民國88年10月01日發文申請成立社團。</li>
+        <li>民國88年10月08日縣府來函同意籌組。</li>
+        <li>民國88年10月20日加開發起人暨第一次籌備會議，計有36人參加，會中決議由陳敏庭先生擔任主任委員及籌備處設在執行秘書黃陽福住處等事宜。</li>
+        <li>民國88年10月21日登報公開徵求會員。</li>
+        <li>民國88年10月24日登石門山與溪洲山，回程承蒙參加者近百位隊友支持與鼓勵。</li>
+        <li>民國88年10月30日召開第二次籌備會議，計36人參加，會中討論提案：
+          <ul class="dot">
+            <li>a. 審查會員名冊。</li>
+            <li>b. 成立大會日期定11月27日下午15：00整，地點在大三環餐廳。</li>
+            <li>c. 擬定大會手冊內容及討論等。</li>
+            <li>d. 擬定年度工作計劃及年度經費收支預算表。</li>
+            <li>e. 決議理監事選票格式。</li>
+            <li>f. 決議成立大會組織系統表。</li>
+          </ul>
+        </li>
+        <li>民國88年11月27日成立大會。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="page" data-sec="菁英領航" data-title="篳路藍縷 ◎ 世紀領航">
+    <div class="scroll">
+      <div class="sec-tag">菁英領航</div>
+      <h1 class="t-main">篳路藍縷 ◎ 世紀領航</h1>
+      <p class="kicker">歷任會長．總幹事 ｜ 感恩的心 感謝有您</p>
+      <div class="card leaf">隸屬 新竹市登山協會</div>
+      <h2 class="t-sub">【巨足登山隊】的時代</h2>
+      <p>89.1.1 成立</p>
+      <h2 class="t-sub">【苗栗縣巨足登山協會】</h2>
+      <p>蛻變　成長</p>
+      <div class="card sun">
+        <p class="mt-0">★ 感謝前輩們的開創艱辛，一步一腳印，為巨足登山協會奠下基礎。</p>
+      </div>
+      <h3 class="t-h3">歷任隊長</h3>
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th>期別</th><th>年度</th><th>隊長</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="nw">民國73年</td><td>陳水生（與103年同名）</td></tr>
+            <tr><td>2</td><td class="nw">民國74年</td><td>劉錦德</td></tr>
+            <tr><td>3</td><td class="nw">民國75年</td><td>賴啟良</td></tr>
+            <tr><td>4</td><td class="nw">民國76年</td><td>陳貴生</td></tr>
+            <tr><td>5</td><td class="nw">民國77年</td><td>陳源成</td></tr>
+            <tr><td>6</td><td class="nw">民國78年</td><td>李國燦</td></tr>
+            <tr><td>7</td><td class="nw">民國79年</td><td>彭清德</td></tr>
+            <tr><td>8</td><td class="nw">民國80年</td><td>黃文彥</td></tr>
+            <tr><td>9</td><td class="nw">民國81年</td><td>謝錦銅</td></tr>
+            <tr><td>10</td><td class="nw">民國82年</td><td>謝江松</td></tr>
+            <tr><td>11</td><td class="nw">民國83年</td><td>溫新發</td></tr>
+            <tr><td>12</td><td class="nw">民國84年</td><td>張清山</td></tr>
+            <tr><td>13</td><td class="nw">民國85年</td><td>方燦居</td></tr>
+            <tr><td>14</td><td class="nw">民國86年</td><td>翁福元</td></tr>
+            <tr><td>15</td><td class="nw">民國87年</td><td>莊宗銘</td></tr>
+            <tr><td>16</td><td class="nw">民國88年</td><td>趙正山</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-sec="菁英領航" data-title="歷任會長與總幹事">
+    <div class="scroll">
+      <div class="sec-tag">菁英領航</div>
+      <h1 class="t-main">歷任會長與總幹事</h1>
+      <p class="note">自 107 年起修正為一屆 2 年。</p>
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th>序號</th><th>年度</th><th>屆數</th><th>會長</th><th>總幹事</th><th>備註</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="nw">民國89年</td><td>1</td><td>陳敏庭</td><td>黃陽福</td><td>創始會長</td></tr>
+            <tr><td>2</td><td class="nw">民國90年</td><td>2</td><td>陳曉慧</td><td>徐銘鴻</td><td></td></tr>
+            <tr><td>3</td><td class="nw">民國91年</td><td>3</td><td>蔡明從</td><td>李文瑞</td><td></td></tr>
+            <tr><td>4</td><td class="nw">民國92年</td><td>4</td><td>林建興</td><td>莊宗銘</td><td></td></tr>
+            <tr><td>5</td><td class="nw">民國93年</td><td>5</td><td>徐茂瑞</td><td>呂常吉</td><td></td></tr>
+            <tr><td>6</td><td class="nw">民國94年</td><td>6</td><td>周清田</td><td>徐忠文</td><td></td></tr>
+            <tr><td>7</td><td class="nw">民國95年</td><td>7</td><td>林 章</td><td>葉清水</td><td></td></tr>
+            <tr><td>8</td><td class="nw">民國96年</td><td>8</td><td>翁福元</td><td>林龍正</td><td></td></tr>
+            <tr><td>9</td><td class="nw">民國97年</td><td>9</td><td>李東榮</td><td>黎萬寶</td><td></td></tr>
+            <tr><td>10</td><td class="nw">民國98年</td><td>10</td><td>張裕兆</td><td>黃福財</td><td></td></tr>
+            <tr><td>11</td><td class="nw">民國99年</td><td>11</td><td>莊宗銘</td><td>黃秀李</td><td></td></tr>
+            <tr><td>12</td><td class="nw">民國100年</td><td>12</td><td>莊宗銘</td><td>黃秀李</td><td></td></tr>
+            <tr><td>13</td><td class="nw">民國101年</td><td>13</td><td>陳增欽</td><td>曾忠源</td><td></td></tr>
+            <tr><td>14</td><td class="nw">民國102年</td><td>14</td><td>陳增欽</td><td>曾忠源</td><td></td></tr>
+            <tr><td>15</td><td class="nw">民國103年</td><td>15</td><td>陳水生</td><td>林瑞秋</td><td></td></tr>
+            <tr><td>16</td><td class="nw">民國104年</td><td>16</td><td>陳水生</td><td>林瑞秋</td><td></td></tr>
+            <tr><td>17</td><td class="nw">民國105年</td><td>17</td><td>黃秀李</td><td>林治國</td><td></td></tr>
+            <tr><td>18</td><td class="nw">民國106年</td><td>18</td><td>黃秀李</td><td>林治國</td><td></td></tr>
+            <tr><td>19</td><td class="nw">民國107年</td><td>19</td><td>黎萬寶</td><td>蕭淑慧</td><td></td></tr>
+            <tr><td>20</td><td class="nw">民國108年</td><td>19</td><td>黎萬寶</td><td>蕭淑慧</td><td></td></tr>
+            <tr><td>21</td><td class="nw">民國109年</td><td>20</td><td>黎萬寶</td><td>蕭淑慧</td><td></td></tr>
+            <tr><td>22</td><td class="nw">民國110年</td><td>20</td><td>黎萬寶</td><td>蕭淑慧</td><td></td></tr>
+            <tr><td>23</td><td class="nw">民國111年</td><td>21</td><td>伍巧霖</td><td>李勝發</td><td></td></tr>
+            <tr><td>24</td><td class="nw">民國112年</td><td>21</td><td>伍巧霖</td><td>李勝發</td><td></td></tr>
+            <tr><td>25</td><td class="nw">民國113年</td><td>22</td><td>彭康鳳</td><td>徐瑞蘭</td><td></td></tr>
+            <tr><td>26</td><td class="nw">民國114年</td><td>22</td><td>彭康鳳</td><td>徐瑞蘭</td><td></td></tr>
+            <tr><td>27</td><td class="nw">民國115年</td><td>23</td><td>彭康鳳</td><td>徐瑞蘭</td><td>現任</td></tr>
+            <tr><td>28</td><td class="nw">民國116年</td><td>23</td><td>彭康鳳</td><td>徐瑞蘭</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-sec="菁英領航" data-title="115年度理、監事與服務幹部">
+    <div class="scroll">
+      <div class="sec-tag">菁英領航</div>
+      <h1 class="t-main">115年度理、監事與服務幹部</h1>
+      <h2 class="t-sub">服務幹部一覽</h2>
+      <div class="card">
+        <p>會長　彭康鳳<br>總幹事　徐瑞蘭<br>活動副總幹事　彭柏仁<br>行政副總幹事　林素鈺</p>
+      </div>
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th>組別</th><th>組長／副組長</th></tr></thead>
+          <tbody>
+            <tr><td>1. 活動組長</td><td>劉碧紋</td></tr>
+            <tr><td>2. 嚮導組長</td><td>陳朝安</td></tr>
+            <tr><td>3. 聯誼組長</td><td>胡秋琴</td></tr>
+            <tr><td>4. 資訊組長</td><td>徐恒銘</td></tr>
+            <tr><td>5. 資料組長</td><td>葉兆金</td></tr>
+            <tr><td>6. 財務組長</td><td>吳垠鈴</td></tr>
+            <tr><td>7. 編輯組長</td><td>蘇錦生</td></tr>
+            <tr><td>8. 總務組長</td><td>蘇明仁</td></tr>
+            <tr><td>9. 技術組長</td><td>何玲娜</td></tr>
+            <tr><td>10. 技術副組長</td><td>王證詠</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 class="t-sub">理監事名單</h2>
+      <div class="card leaf">
+        <p><b>常務監事</b>：李勝發</p>
+        <p><b>監事（4位）</b>：1. 葉清水　2. 黃天賜　3. 陳怡華　4. 陳亭君</p>
+        <p><b>常務理事（5位）</b>：1. 彭康鳳　2. 黃兆杰　3. 徐明昭　4. 羅維寬　5. 徐悅倫</p>
+        <p><b>理事（10位）</b>：1. 梁鎮源　2. 黃國文　3. 葉國雄　4. 林振全　5. 林淑慧　6. 陳秋貴　7. 徐純淡　8. 甘君中　9. 柳森凱　10. 甘永發</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 章節：組織與制度 -->
+  <section class="page divider" data-sec="組織與制度" data-title="組織與制度" data-toc="yes">
+    <div class="bg" style="background-image:url(img/ph03.jpg)"></div>
+    <div class="shade"></div>
+    <div class="scroll">
+      <div class="en">ORGANIZATION</div>
+      <div class="big">組織與制度</div>
+      <p class="desc">章程 ・ 登山技術組作業準則 ・ 幹部職責一覽表</p>
+    </div>
+    <svg class="mtn" viewBox="0 0 480 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L100 40 L170 90 L260 22 L350 84 L430 46 L480 70 L480 120Z" fill="#0f3523"/></svg>
+  </section>
+
+  <section class="page" data-sec="組織與制度" data-title="苗栗縣巨足登山協會章程">
+    <div class="scroll">
+      <div class="sec-tag">組織與制度</div>
+      <h1 class="t-main">苗栗縣巨足登山協會章程</h1>
+      <p class="kicker">中華民國八十八年十一月二十七日會員大會決議通過訂定<br>中華民國九十五年十二月十六日會員代表大會通過修正第五章章名、第五條至第八條、第十條、第十一條、第十三條至第三十二條及第三十四條條文</p>
+
+      <h2 class="t-sub">第一章　總則</h2>
+      <p><b>第一條</b>　本會名稱為「苗栗縣巨足登山協會」，以下簡稱本會。</p>
+      <p><b>第二條</b>　本會依法設立，非以營利為目的之社會團體；以發揚體育精神，倡導全民運動，增進友誼，創造美麗人生觀，提昇生活品質與維護自然生態，推展正當休閒活動，養成強身強國為宗旨。</p>
+      <p><b>第三條</b>　本會以苗栗縣行政區域為組織區域。</p>
+      <p><b>第四條</b>　本會會址設於主管機關所在地區，並得報經主管機關核准設分支機構，會址由理事會決定。</p>
+      <p><b>第五條</b>　本會之任務如下：</p>
+      <ol class="num">
+        <li>籌劃、推動及辦理登山健行、野營、體育、戶外活動等項。</li>
+        <li>指導或組訓會員登山技術事項。</li>
+        <li>機關團體委辦或協助政府推行有關登山健行、野營、體育、戶外活動。</li>
+        <li>發掘新景點及路線之探勘、路線安全設施之駕設與維護。</li>
+        <li>登山安全之宣導，山難搜救及支援。</li>
+        <li>協助政府推動自然生態保育觀念及知識之宣導與教育。</li>
+        <li>透過會內活動及參與工作執行之機會，提昇並訓練發展個人領導潛能。</li>
+        <li>推行國際登山交流，以推動國民外交運動。</li>
+      </ol>
+
+      <h2 class="t-sub">第二章　會員</h2>
+      <p><b>第六條</b>　凡贊同本會宗旨，年滿二十歲者，得經本會會員一人之介紹申請加入本會為會員。</p>
+      <p>會員申請入會應履行下列手續：</p>
+      <ol class="num">
+        <li>填具入會申請書並附一吋相片二張。</li>
+        <li>國民身分證正反面影印本一張。</li>
+        <li>繳納入會費及該年度常年會費。</li>
+      </ol>
+      <p>申請入會經理事會審定合格後，即為本會之會員；如經審定資格不合者，由本會敘明理由以書面通知該申請人，並同時退還原繳交之款項及文件。</p>
+      <p><b>第七條</b>　會員有違反法令、章程、領隊及響導安全準則或不遵守會員(代表)大會決議者，得經理事會決議，予以警告或停權處分，其危害本會情節重大者，得經會員(代表)大會決議予以除名。</p>
+      <p>前項會員之警告、停權或除名處分，應於確定後以書面敘明理由通知該會員。</p>
+      <p><b>第八條</b>　會員有下列情形之一者，為出會：</p>
+      <ol class="num">
+        <li>死亡。</li>
+        <li>自動退會。</li>
+        <li>喪失會員資格。</li>
+        <li>經會員(代表)大會決議除名。</li>
+      </ol>
+      <p>常年會費應於每年會員大會召開之翌日起三十日內繳清，逾期未繳納，得經理事會決議予以停權。常年會費累計二年未繳納者，即視為自動退會。</p>
+      <p>第七條第一項、本條第二項所稱停權，係指停止本章程第十條第一項所列之各項權利。</p>
+      <p><b>第九條</b>　會員以書面敘明理由向本會聲明退會，並於會計年度結束時生效，已繳各項費用不予退還。</p>
+      <p><b>第十條</b>　會員有下列各項權利：</p>
+      <ol class="num">
+        <li>會員(代表)之選舉權、被選舉權及罷免權。</li>
+        <li>參加本會舉辦各種活動之權利。</li>
+        <li>享受本會之各項權利。</li>
+        <li>其他應享之權利。</li>
+      </ol>
+      <p>會員(代表)有下列各項權利：</p>
+      <ol class="num">
+        <li>發言權、提案權及表決權。</li>
+        <li>理事、監事之選舉權、被選舉權及罷免權。</li>
+      </ol>
+      <p>前二項各款權利，每一會員（會員代表）為一權。</p>
+      <p><b>第十一條</b>　會員有遵守本會章程、會員(代表)大會決議及按時繳納常年會費之義務。會員參加本會舉辦之活動時，應服從領隊或響導之指揮。</p>
+
+      <h2 class="t-sub">第三章　組織及職權</h2>
+      <p><b>第十二條</b>　本會以會員(代表)大會為最高權利機構，會員(代表)大會閉會期間由理事會代行職權，監事會為監察機構。</p>
+      <p><b>第十三條</b>　會員(代表)大會之職權如下：</p>
+      <ol class="num">
+        <li>訂定與修正章程。</li>
+        <li>選舉或罷免理事、監事。</li>
+        <li>議決本會經費來源之項目、數額及方式。</li>
+        <li>議決年度工作計畫、報告及預算、決算。</li>
+        <li>議決會員之除名處分。</li>
+        <li>議決本會財產之處分。</li>
+        <li>議決本會團體之解散。</li>
+        <li>議決與會員權利義務有關之重大事項。</li>
+      </ol>
+      <p><b>第十四條</b>　本會設理事十五人，監事五人，由會員(代表)以無記名連記法選舉之，分別成立理事會、監事會。</p>
+      <p>選舉前項理事、監事時，同時選出候補理事三人，候補監事人，遇理事、監事出缺時，分別依序遞補，以補足原任者餘留之任期為限。</p>
+      <p>理事、監事、候補理事、候補監事之當選名次，依得票多寡序，票數相同時，以抽籤定之。</p>
+      <p>本屆理事會得提出下屆理事、監事候選人參考名單。</p>
+      <p>前項理事、監事候選人，須具擔任本會義工一年以上之實務歷。</p>
+      <p><b>第十五條</b>　理事會之職權如下：</p>
+      <ol class="num">
+        <li>議決會員(代表)大會召開事項及執行其決議事項。</li>
+        <li>審定會員入會、出會、退會、停權、復權等事項。</li>
+        <li>選舉或罷免常務理事、理事長。</li>
+        <li>議決理事、常務理事或理事長之辭職。</li>
+        <li>擬訂年度工作計畫、報告及預算、決算。</li>
+        <li>執行章程各項規定事項。</li>
+        <li>辦理會員各項福利事項。</li>
+        <li>辦理監事會移辦事項。</li>
+        <li>聘免會務人員及顧問。</li>
+        <li>其他應執行事項。</li>
+      </ol>
+      <p><b>第十六條</b>　理事會置常務理事五人，由理事以無記名連記法互選之，並由理事就常務理事中選舉一人為理事長。</p>
+      <p>理事長對內綜理會務，對外代表本會，並擔任會員(代表)大會、理事會主席。</p>
+      <p>理事長因故不能執行職務時，應指定常務理事一人代理之，不能指定時，由常務理事互推一人代理之。</p>
+      <p>理事長、常務理事出缺時，應自出缺之日起一個月內補選之。</p>
+      <p><b>第十七條</b>　監事會之職權如下：</p>
+      <ol class="num">
+        <li>監察理事會工作之執行。</li>
+        <li>審核年度決算。</li>
+        <li>選舉或罷免常務監事。</li>
+        <li>議決監事或常務監事之辭職。</li>
+        <li>其他應監察執行事項。</li>
+      </ol>
+      <p><b>第十八條</b>　監事會置常務監事一人，由監事互選之，監察日常會務，並擔任監事會主席。</p>
+      <p>常務監事因故不能執行職務時，應指定監事一人代理之，不能指定時，由監事互推一人代理之。</p>
+      <p><b>第十九條</b>　理事、監事與理事長之任期為二年一任，連選得連任。</p>
+      <p>前項理事、監事之任期自召開本屆第一次理事會之日起算，並均為無給職。</p>
+      <p><b>第二十條</b>　理事、監事有下列情形之一者，應即解任：</p>
+      <ol class="num">
+        <li>喪失會員資格。</li>
+        <li>因故辭職經理事會或監事會決議通過。</li>
+        <li>被罷免。</li>
+        <li>受停權處分期間逾任期二分之一。</li>
+      </ol>
+      <p><b>第二十一條</b>　本會置總幹事一人，其他會務人員若干人，由理事長提名經理事會通過後聘任之，其聘期與本屆之理事任期同。</p>
+      <p>前項之會務人員不得由本會之理事或監事兼任之。</p>
+      <p><b>第二十二條</b>　本會得設各種委員會、小組、內部作業組織或準則，其設立、作業組織或準則由理事會擬訂，並報經主管機關核備後施行，修正時亦同。</p>
+      <p><b>第二十三條</b>　本會得由理事長提名經理事會同意後聘任名譽理事長一人，顧問若干人，其聘期與本屆之理事任期同。</p>
+      <p>本會歷屆任滿卸任之理事長，由本屆理事長聘任為輔導會長。</p>
+
+      <h2 class="t-sub">第四章　會議</h2>
+      <p><b>第二十四條</b>　會員(代表)大會分定期會議與臨時會議兩種，由理事長召集之。定期會議每年召開一次；臨時會議於理事會認有必要，或經會員(代表)五分之一以上之請求，或監事會函請召集時召開之。</p>
+      <p>會員(代表)大會之召集，應於十五日前以書面通知各會員(代表)。但因緊急事故召集臨時會議，經於開會前一日送達通知者，不在此限。</p>
+      <p>前二項會議，應報請主管機關派員列席。</p>
+      <p>本會會員人數超過三百人時，依下列規定選出會員代表，召開會員代表大會，行使會員大會之職權：</p>
+      <ol class="num">
+        <li>本屆理事、監事及總幹事為當然會員代表。</li>
+        <li>歷屆任滿卸任之理事長為當然會員代表。</li>
+        <li>會員大會召開前，以實際繳納常年會費之會員總數，由會員按十人推薦一人之比例出任之，每名會員以推薦一人為限。</li>
+      </ol>
+      <p>會員代表之任期與理事、監事同，並於每屆理事、監事改選前一個月產生之。</p>
+      <p><b>第二十五條</b>　會員(代表)不能親自出席大會時，得以書面委託其他會員(代表)出席，並行使其權利，每一會員(代表)以代理一人為限。</p>
+      <p><b>第二十六條</b>　會員(代表)大會之決議，應有會員(代表)過半數之出席，出席人數過半數或較多數之同意行之。但下列事項之決議應有出席人數三分之二以上同意行之：</p>
+      <ol class="num">
+        <li>章程之訂定與修正。</li>
+        <li>會員之除名。</li>
+        <li>理事、監事之罷免。</li>
+        <li>財產之處分。</li>
+        <li>本會團體之解散。</li>
+        <li>其他與會員權利義務有關之重大事項。</li>
+      </ol>
+      <p><b>第二十七條</b>　理事會、監事會，每三個月召開一次，必要時得召開聯席會議或臨時會議。前項會議召集時，除臨時會議外，應於七日前將會議種類、時間、地點連同議程，以書面通知各理事、監事。前項會議之決議，各以理事、監事過半數之出席，出席人數過半數或較多數之同意行之。</p>
+      <p>理事長或常務監事，無正當理由不召開理事會或監事會超過二個會次者，應報請主管機關解除理事長或常務監事職務，並另行改選。</p>
+      <p><b>第二十八條</b>　理事、監事應親自出席理事、監事會議，不得委託他人代理；理事、監事連續二次無故缺席理事會、監事會者，視同辭職，由候補理事、候補監事依次遞補。</p>
+
+      <h2 class="t-sub">第五章　經費及會計</h2>
+      <p><b>第二十九條</b>　本會經費來源如下：</p>
+      <ol class="num">
+        <li>入會費：入會時一次繳交，每人新台幣貳佰元整。</li>
+        <li>常年會費：每年壹仟元整，新入會者，應於入會時一併繳交。</li>
+        <li>事業費。</li>
+        <li>捐助收入及補助款。</li>
+        <li>委託收益。</li>
+        <li>基金及其孳息。</li>
+        <li>其他收入。</li>
+      </ol>
+      <p>會員出會或退會時，前項各款經費不得請求退還。</p>
+      <p>會員於出會或退會後重新申請入會者，應依本章程第六條規定辦理。</p>
+      <p><b>第三十條</b>　本會會計年度，自每年十二月一日起至翌年十一月三十日止。</p>
+      <p><b>第三十一條</b>　本會應每年編造預算、決算，連同財產目錄、基金收支表、會務報告、年度工作計畫書，於每年終了前（後）二個月內，經理事會審定後，提會員(代表)大會通過，並報請主管機關核備。會員(代表)大會因故未能及時召開時，應先提監事會審核通過後，再報請主管機關核備。</p>
+
+      <h2 class="t-sub">第六章　附則</h2>
+      <p><b>第三十二條</b>　本會解散後，剩餘財產歸屬所在地之地方自治團體或主管機關指定之機關團體所有。</p>
+      <p><b>第三十三條</b>　本章程未規定事項，悉依有關法令規定辦理。</p>
+      <p><b>第三十四條</b>　本章程經會員(代表)大會通過，並報請主管機關核備後施行，修正時亦同。</p>
+    </div>
+  </section>
+
+  <section class="page" data-sec="組織與制度" data-title="登山技術組作業準則">
+    <div class="scroll">
+      <div class="sec-tag">組織與制度</div>
+      <h1 class="t-main">登山技術組作業準則</h1>
+      <p>壹、本準則依苗栗縣巨足登山協會（以下簡稱本會）章程第二十二條規定訂定之。</p>
+      <p>貳、本準則以增進本會會員之登山素質，提昇本會專業領域，加強登山安全，防止山難及協助救援之能力為宗旨。</p>
+      <p>參、本會設登山技術組（以下簡稱本組），負責年度工作計畫、經費預算、訓練器材添購及報廢等事項。</p>
+      <p>肆、本組設組長及副組長各一名，由理事長聘任或組員推舉產生，均為無給職，任期二年，並得連任之。其職掌如下：</p>
+      <h3 class="t-h3">一、組長</h3>
+      <ol class="num">
+        <li>組務會議及教育訓練項目之策劃。</li>
+        <li>擔任組務會議及教育訓練之主席。</li>
+        <li>經費之申請及收支報告事項。</li>
+        <li>擔任組員活動、出勤及救援行動之總指揮。</li>
+        <li>安排組員教育訓練，並得委請相關專業人員講解或指導。</li>
+        <li>其他有關組員權利義務之事項。</li>
+      </ol>
+      <h3 class="t-h3">二、副組長</h3>
+      <ol class="num">
+        <li>協助組長交付之各項事務。</li>
+        <li>組員聯誼事項之規劃與安排。</li>
+        <li>組務會議之召開事宜。</li>
+        <li>對外支援事項之內務事宜。</li>
+        <li>器材設備之保養及保管，申請添購及報廢。</li>
+      </ol>
+      <p>伍、組員之資格必須符合下列條件：</p>
+      <ol class="num">
+        <li>本會之會員。</li>
+        <li>同意參加組務會議並接受各項教育訓練及專業訓練。</li>
+        <li>同意服從指揮及調度，並有能力及信心協助救援任務。</li>
+        <li>同意配合參加其他關團體之共同訓練與救援作業。</li>
+      </ol>
+      <p>陸、凡與登山安全、知識、技巧、裝備相關之教育訓練，本會會員得自由報名參加，但應遵守本組之相關規定。本組應按季製作訓練課程表，並由組長送交總幹事核備後轉送理事會審核。</p>
+      <h3 class="t-h3">柒、本組工作重點</h3>
+      <ol class="num">
+        <li>熟悉苗栗地區所有山系及全省高山的路徑及方向（必要時得分小組分配山系各自探勘）。</li>
+        <li>出勤救援，由有絕對熟悉地形的資深人員帶領或陪同，並謹記安全原則。</li>
+        <li>謹記組員相互間聯繫之默契與支援運作，並定期作必要之操練。</li>
+        <li>各項教育訓練所須器材的熟練運用及保養要領。</li>
+      </ol>
+      <p>捌、本組之經費來源、支出項目及財務收支明細表之核報：</p>
+      <h3 class="t-h3">一、經費來源</h3>
+      <ol class="num">
+        <li>由本組編列教育訓練預算項目，每年編列新台幣伍萬元運用。</li>
+        <li>理事會同意撥付之款項。</li>
+        <li>其他捐助。</li>
+      </ol>
+      <h3 class="t-h3">二、支出項目</h3>
+      <ol class="num">
+        <li>教育訓練之支出。</li>
+        <li>各項器材設備之支出。</li>
+        <li>年度急難救援預備金編存。</li>
+        <li>組務會議或組員活動之經常性支出。</li>
+      </ol>
+      <p>前列之支出項目，應按季製作支出結算表，由組長送交總幹事核備後轉送理事會審核。</p>
+      <ol class="num" start="3">
+        <li>年度經費結餘款列入急難救援預備金儲存，專款專用。</li>
+        <li>急難救援之必要費用支出，由組長提出申請，經由理事長、常務監事及總幹事確認核可後動用支出，急難救援事件結束後，由組長製作支出項目報表，提報理事會審核追認。</li>
+        <li>本組應詳列會計年度內之財務收支明細表，並於本會年度會員代表大會召開二十日前，由組長送交總幹事核備。</li>
+        <li>本作業準則，經理事會通過後生效；修訂時亦同。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="page" data-sec="組織與制度" data-title="幹部職責一覽表">
+    <div class="scroll">
+      <div class="sec-tag">組織與制度</div>
+      <h1 class="t-main">幹部職責一覽表</h1>
+      <h2 class="t-sub">會長</h2>
+      <ol class="num">
+        <li>規劃代表本會有關事務，以擴展對外之關係。</li>
+        <li>行使任命各幹部之職權。</li>
+        <li>並召開理監事會議，接受各項預算支出審核及質詢。</li>
+        <li>負責執行各組之間協調與溝通。</li>
+      </ol>
+      <h2 class="t-sub">副會長</h2>
+      <ol class="num">
+        <li>襄助會長處理之會務。</li>
+        <li>若會長因故無法執行職務時，由其代理之。</li>
+      </ol>
+      <h2 class="t-sub">總幹事</h2>
+      <ol class="num">
+        <li>負責執行理事長交辦之任務。</li>
+        <li>負責對內協調各項事務之責任。</li>
+        <li>每季召開理監事之會務會議。</li>
+        <li>每月第四星期五應邀請各幹部聯誼會。（地點：大自然學苑）</li>
+      </ol>
+      <h2 class="t-sub">行政副總幹事</h2>
+      <ol class="num">
+        <li>襄助總幹事並督導與協助財務、行政、資訊、編輯、資料之事務。</li>
+        <li>於每季幹部會議前，召集各組內職掌準備相關議題。</li>
+        <li>負責協助會長代表本會對外公共團體之事務，以推展連繫與協調。</li>
+        <li>並督導與協助各組活動執掌內之預算與決算。</li>
+      </ol>
+      <h2 class="t-sub">活動副總幹事</h2>
+      <ol class="num">
+        <li>襄助總幹事並督導與協助聯誼、活動、嚮導、總務之事務。</li>
+        <li>負責籌備年度高山會師之事務，並蒐集登山活動資訊。</li>
+        <li>於每季幹部會議前召集各組內職掌準備相關議題。</li>
+        <li>襄助每季活動表、文宣刊務之校對。</li>
+      </ol>
+      <h2 class="t-sub">財務組</h2>
+      <ol class="num">
+        <li>綜合提出各組之年度總預算之編列。</li>
+        <li>每月及各種活動結束後每第四星期五提供收支狀況給會長。</li>
+        <li>每次活動財務報表之管理。（每季理監事會議應提出財務之報告）。</li>
+        <li>年度結束做出決算表於理事會之提出報告。</li>
+      </ol>
+      <h2 class="t-sub">總務組</h2>
+      <ol class="num">
+        <li>有關會內各種文具、器具、設備等承辦採購。</li>
+        <li>負責會內各種集會場所之佈置及接送工作。</li>
+        <li>本會各種登山用品及財產之清點，整理與妥善保存。</li>
+        <li>對於會內各種財產之保管、報銷登錄，並於年度中結束提出報告。</li>
+      </ol>
+      <h2 class="t-sub">資訊組</h2>
+      <ol class="num">
+        <li>負責網站、網頁設置及相關資料管理維護。</li>
+        <li>每季活動表及每次活動記錄等相關資料登錄於網站上。</li>
+        <li>襄助編輯組發行各項刊物設計與製作。</li>
+        <li>對各組之文件資料建檔做最後備份及保存。</li>
+      </ol>
+      <h2 class="t-sub">資料組</h2>
+      <ol class="num">
+        <li>確掌握本會會員之各項基本資料並保存歸檔。</li>
+        <li>對本會新進會員證（對於會員需求及提供照片會員）之製作及發放。</li>
+        <li>負責本會會員繳費之登記及催繳連絡。</li>
+        <li>有關會員名冊編制製作，並提供資料給予行政組保存歸檔。</li>
+      </ol>
+      <h2 class="t-sub">編輯組</h2>
+      <ol class="num">
+        <li>負擔本會各種刊物發行事項。</li>
+        <li>襄助資訊組網頁管理維護。</li>
+        <li>收集會內之活動紀錄(影.音.文字)管理。</li>
+        <li>本會舉辦各項活動之記錄及各種登山（中、高級山）之分類編輯工作。</li>
+      </ol>
+      <h2 class="t-sub">活動組</h2>
+      <ol class="num">
+        <li>每季提出活動內容，並出席嚮導會議之規劃與安排。</li>
+        <li>負責每次活動表之編排、核對、印刷及寄發並歸檔。</li>
+        <li>每次活動結束後向嚮導人收繳活動記錄及照片等，繳交予資訊組建檔。</li>
+        <li>登錄年度會員參與各活動項目及名冊統計，於年終提出勤登獎及鴛鴦獎。</li>
+      </ol>
+      <h2 class="t-sub">嚮導組</h2>
+      <ol class="num">
+        <li>負責本會嚮導人員之安排調配、管理及各種課程之訓練。</li>
+        <li>每季嚮導會議安排下季活動之嚮導人員及檢討上季活動情況及心得。</li>
+        <li>遴選嚮導之名冊，積極帶領嚮導團隊探勘有關登山路線以增廣活動領域。</li>
+        <li>登錄年度會員參與各高山活動及名冊統計，於年終提出嚮導獎及百岳獎。</li>
+      </ol>
+      <h2 class="t-sub">聯誼組</h2>
+      <ol class="num">
+        <li>負責本會舉辦各會員聯誼及幹部聯誼之活動地點探索。</li>
+        <li>發掘及籌訓康樂人員並支援會內各項活動。</li>
+        <li>每次各項聯誼時籌劃餐點及工作團隊配合。</li>
+        <li>開發新會員踴躍加入本會，以健全本會之組織發展。（小組編制）</li>
+      </ol>
+      <h2 class="t-sub">技術組組長</h2>
+      <ol class="num">
+        <li>承辦嚮導人員教育訓練。</li>
+        <li>承辦登山技術講習。</li>
+        <li>支援救援事項。</li>
+      </ol>
+      <h2 class="t-sub">技術副組長</h2>
+      <ol class="num">
+        <li>負責各項救援器具、設備等承辦採購，及財產之清點整理與妥善保存。</li>
+        <li>負責各項財務報表之管理。</li>
+        <li>支援救援事項。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 章節：會員大會 -->
+  <section class="page divider" data-sec="會員大會" data-title="會員大會" data-toc="yes">
+    <div class="bg" style="background-image:url(img/summit.jpg)"></div>
+    <div class="shade"></div>
+    <div class="scroll">
+      <div class="en">GENERAL ASSEMBLY</div>
+      <div class="big">會員大會</div>
+      <p class="desc">第 23 屆第 2 次會員代表大會 ・ 議程 ・ 工作分配 ・ 受獎名單</p>
+    </div>
+    <svg class="mtn" viewBox="0 0 480 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L100 40 L170 90 L260 22 L350 84 L430 46 L480 70 L480 120Z" fill="#0f3523"/></svg>
+  </section>
+
+  <section class="page" data-sec="會員大會" data-title="第23屆第2次會員代表大會 議程表">
+    <div class="scroll">
+      <div class="sec-tag">會員大會</div>
+      <h1 class="t-main">第23屆第2次<br>會員代表大會 議程表</h1>
+      <div class="card">
+        <p>時間：115年12月12日（六）上午 10:30<br>地點：來來鳳凰城餐廳<br>主席：彭康鳳　司儀：徐瑞蘭　記錄：蘇錦生</p>
+      </div>
+      <ol class="num">
+        <li>請主席宣佈開會</li>
+        <li>介紹來賓</li>
+        <li>主席致詞</li>
+        <li>來賓致詞</li>
+        <li>報告事項
+          <ul class="dot">
+            <li>a. 會務報告　b. 財務報告　c. 監事會報告　d. 其他報告</li>
+          </ul>
+        </li>
+        <li>討論提案
+          <ul class="dot">
+            <li>案由（一）請通過115年度會務執行情形討論案<br><span class="note">說明：如附件　決議：</span></li>
+            <li>案由（二）請通過115年度財務結算暨116年度財務預算討論案<br><span class="note">說明：如附件（第19〜20頁）</span></li>
+          </ul>
+        </li>
+        <li>臨時動議</li>
+        <li>散會</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="page" data-sec="會員大會" data-title="第27週年 會員大會 餐會活動程序">
+    <div class="scroll">
+      <div class="sec-tag">會員大會</div>
+      <h1 class="t-main">第27週年<br>會員大會 餐會活動程序</h1>
+      <div class="card">
+        <p>時間：115年12月12日（六）中午 12:00（12:00 PM）<br>地點：來來鳳凰城餐廳<br>主席：彭康鳳　主持：王淑慧</p>
+      </div>
+      <ol class="num">
+        <li>典禮開始</li>
+        <li>主席就位</li>
+        <li>介紹來賓</li>
+        <li>主席致詞</li>
+        <li>來賓致詞</li>
+        <li>頒獎</li>
+        <li>慶生會</li>
+        <li>禮成</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="page" data-sec="會員大會" data-title="115年度會員大會工作分配表">
+    <div class="scroll">
+      <div class="sec-tag">會員大會</div>
+      <h1 class="t-main">115年度<br>會員大會工作分配表</h1>
+      <div class="card sun">
+        <p class="mt-0"><b>時間</b>：115年12月12日（六）10:30 開會員大會<br><b>工作人員報到時間</b>：09:30<br><b>地點</b>：竹南龍鳳海鮮餐廳</p>
+      </div>
+      <ol class="num">
+        <li><b>大會總指揮</b>：會長彭康鳳</li>
+        <li><b>大會總執行</b>：總幹事徐瑞蘭</li>
+        <li><b>大會主持人</b>：王淑慧</li>
+        <li><b>大會熱舞群</b>：<span class="nms"><span class="nm">林彩鶯</span><span class="nm">林素鈺</span><span class="nm">陳秋貴</span><span class="nm">徐悅倫</span><span class="nm">游淑芬</span><span class="nm">林淑慧</span><span class="nm">魏秀琴</span></span></li>
+        <li><b>大會現場佈置</b>：<span class="nms"><span class="nm">呂常吉</span><span class="nm">蘇明仁</span><span class="nm">陳朝安</span><span class="nm">彭柏仁</span><span class="nm">黃國文</span><span class="nm">柳森凱</span><span class="nm">葉兆金</span></span></li>
+        <li><b>餐飲組人員</b>：<span class="nms"><span class="nm">黃天賜</span><span class="nm">葉國雄</span><span class="nm">甘君中</span><span class="nm">梁鎮源</span></span></li>
+        <li><b>報到組人員</b>：<span class="nms"><span class="nm">吳垠玲</span><span class="nm">陳怡華</span><span class="nm">胡秋雲</span><span class="nm">魏秀琴</span><span class="nm">鄭郁燕</span><span class="nm">林淑慧</span></span></li>
+        <li><b>紀念品</b>：<span class="nms"><span class="nm">龍秀珠</span><span class="nm">胡秋琴</span><span class="nm">呂夢玲</span><span class="nm">毛玉婷</span></span></li>
+        <li><b>攝影組</b>：<span class="nms"><span class="nm">劉碧紋</span><span class="nm">徐恒銘</span><span class="nm">陳紀先</span><span class="nm">李三郎</span></span></li>
+        <li><b>招待組</b>：<span class="nms"><span class="nm">蔡明從</span><span class="nm">黎萬寶</span><span class="nm">伍巧霖</span><span class="nm">陳敏庭</span><span class="nm">李勝發</span><span class="nm">黃兆杰</span><span class="nm">徐明昭</span><span class="nm">何玲娜</span></span></li>
+        <li><b>頒獎組</b>：<span class="nms"><span class="nm">曾能武</span><span class="nm">毛玉婷</span><span class="nm">陳秋貴</span><span class="nm">胡秋琴</span><span class="nm">胡淑芬</span></span></li>
+        <li><b>資訊編輯組</b>：<span class="nms"><span class="nm">徐恒銘</span><span class="nm">蘇錦生</span></span></li>
+        <li><b>機動組</b>：<span class="nms"><span class="nm">葉清水</span><span class="nm">徐純淡</span><span class="nm">林煥恭</span><span class="nm">楊長霖</span></span></li>
+        <li><b>音響設備</b>：外包設備商</li>
+        <li><b>大會紀念品</b>：實用輕量傘（防雨、防曬）</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="page" data-sec="會員大會" data-title="114年度各種獎項受獎名單">
+    <div class="scroll">
+      <div class="sec-tag">會員大會</div>
+      <h1 class="t-main">114年度<br>各種獎項受獎名單</h1>
+      <h2 class="t-sub">※ 幹部獎（13人）</h2>
+      <div class="ng c3"><span class="nm">徐瑞蘭</span><span class="nm">林素鈺</span><span class="nm">林淑慧</span><span class="nm">陳朝安</span><span class="nm">劉碧紋</span><span class="nm">胡秋雲</span><span class="nm">蘇明仁</span><span class="nm">蘇錦生</span><span class="nm">吳垠鈴</span><span class="nm">葉兆金</span><span class="nm">徐恒銘</span><span class="nm">何玲娜</span><span class="nm">王證詠</span></div>
+      <h2 class="t-sub">※ 嚮導獎（計28位）</h2>
+      <div class="ng c3"><span class="nm">胡秋雲</span><span class="nm">呂常吉</span><span class="nm">彭康鳳</span><span class="nm">徐瑞蘭</span><span class="nm">陳秋貴</span><span class="nm">何玲娜</span><span class="nm">林治國</span><span class="nm">梁鎮源</span><span class="nm">彭勝明</span><span class="nm">徐恒銘</span><span class="nm">林龍正</span><span class="nm">王證詠</span><span class="nm">甘君中</span><span class="nm">羅壬香</span><span class="nm">陳朝安</span><span class="nm">彭柏仁</span><span class="nm">李勝發</span><span class="nm">楊長霖</span><span class="nm">葉清水</span><span class="nm">蕭淑慧</span><span class="nm">陳敏庭</span><span class="nm">曾朝慶</span><span class="nm">李弘灝</span><span class="nm">林淑慧</span><span class="nm">林煥恭</span><span class="nm">陳盛昌</span><span class="nm">黃兆杰</span><span class="nm">黎萬寶</span></div>
+      <h2 class="t-sub">※ 熱心會務獎（計19人）</h2>
+      <div class="ng c3"><span class="nm">林素鈺</span><span class="nm">彭柏仁</span><span class="nm">陳朝安</span><span class="nm">蘇錦生</span><span class="nm">蘇明仁</span><span class="nm">葉兆金</span><span class="nm">劉碧紋</span><span class="nm">胡秋琴</span><span class="nm">何玲娜</span><span class="nm">徐恒銘</span><span class="nm">吳垠玲</span><span class="nm">陳秋貴</span><span class="nm">黃天賜</span><span class="nm">葉國雄</span><span class="nm">黃兆杰</span><span class="nm">呂常吉</span><span class="nm">胡秋雲</span><span class="nm">梁鎮源</span><span class="nm">甘君中</span></div>
+      <h2 class="t-sub">※ 百岳獎</h2>
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th>級別</th><th>獲獎人</th></tr></thead>
+          <tbody>
+            <tr><td>100岳</td><td><span class="nm">魏秀琴</span>、<span class="nm">柳森凱</span></td></tr>
+            <tr><td>90岳</td><td>甘秋月</td></tr>
+            <tr><td>80岳</td><td>—</td></tr>
+            <tr><td>70岳</td><td>林正順</td></tr>
+            <tr><td>60岳</td><td>唐惠貞</td></tr>
+            <tr><td>50岳</td><td><span class="nm">古承燁</span>、<span class="nm">莊美惠</span></td></tr>
+            <tr><td>30岳</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 class="t-sub">※ 五嶽三尖獎（共2位）</h2>
+      <div class="ng c3"><span class="nm">甘秋月</span><span class="nm">柳森凱</span></div>
+      <h2 class="t-sub">※ 鴛鴦獎（共計5對，姓名＋次數）</h2>
+      <div class="card sun"><div class="pairs"><div class="pr"><span class="nm">呂常吉</span><i>◎</i><span class="nm">毛玉婷</span><b>25 次</b></div><div class="pr"><span class="nm">蕭政濱</span><i>◎</i><span class="nm">黃桂鳳</span><b>17 次</b></div><div class="pr"><span class="nm">黃天賜</span><i>◎</i><span class="nm">胡秋琴</span><b>16 次</b></div><div class="pr"><span class="nm">葉國雄</span><i>◎</i><span class="nm">魏秀琴</span><b>16 次</b></div><div class="pr"><span class="nm">陳紀先</span><i>◎</i><span class="nm">呂夢鈴</span><b>11 次</b></div></div></div>
+      <h2 class="t-sub">※ 勤登獎（計15位，姓名＋點數）</h2>
+      <div class="card leaf"><div class="kv"><div class="it"><span class="nm">呂常吉</span><b>38 點</b></div><div class="it"><span class="nm">毛玉婷</span><b>38 點</b></div><div class="it"><span class="nm">彭康鳳</span><b>35 點</b></div><div class="it"><span class="nm">陳秋貴</span><b>34 點</b></div><div class="it"><span class="nm">黃天賜</span><b>33 點</b></div><div class="it"><span class="nm">胡秋琴</span><b>33 點</b></div><div class="it"><span class="nm">胡秋雲</span><b>30 點</b></div><div class="it"><span class="nm">魏秀琴</span><b>28 點</b></div><div class="it"><span class="nm">彭柏仁</span><b>28 點</b></div><div class="it"><span class="nm">甘秋月</span><b>26 點</b></div><div class="it"><span class="nm">梁鎮源</span><b>25 點</b></div><div class="it"><span class="nm">葉國雄</span><b>23 點</b></div><div class="it"><span class="nm">徐瑞蘭</span><b>23 點</b></div><div class="it"><span class="nm">林煥恭</span><b>22 點</b></div><div class="it"><span class="nm">龍秀珠</span><b>22 點</b></div></div></div>
+    </div>
+  </section>
+
+  <section class="page" data-sec="會員大會" data-title="苗栗縣巨足登山協會116年度工作計畫">
+    <div class="scroll">
+      <div class="sec-tag">會員大會</div>
+      <h1 class="t-main">116年度工作計畫</h1>
+      <p class="kicker">自 116 年 1 月 1 日至 116 年 12 月 31 日止</p>
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th>類型</th><th>工作項目</th><th>工作說明</th><th>工作期程</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="4">會<br>務</td><td class="l">一、會議</td><td class="l">(一) 會員大會</td><td class="l">每年召開一次 ｜ 116年12月辦理</td></tr>
+            <tr><td class="l">一、會議</td><td class="l">(二) 理事會</td><td class="l">每3個月召開一次 ｜ 116年2、5、8、11月辦理</td></tr>
+            <tr><td class="l">一、會議</td><td class="l">(三) 監事會</td><td class="l">每3個月召開一次 ｜ 116年2、5、8、11月辦理</td></tr>
+            <tr><td class="l">二、會籍管理</td><td class="l">辦理入、出會員登記例案工作</td><td class="l">116年2、5、8、11月提理監事會議辦理</td></tr>
+            <tr><td rowspan="3">財<br>務</td><td class="l">一、編造117年度決算書</td><td class="l">每年編造一次</td><td class="l">116年12月辦理</td></tr>
+            <tr><td class="l">二、編造117年度預算書</td><td class="l">每年編造一次</td><td class="l">116年12月辦理</td></tr>
+            <tr><td class="l">三、經費收支帳簿管理</td><td class="l">隨時辦理登記</td><td class="l">經常性</td></tr>
+            <tr><td rowspan="3">業<br>務</td><td class="l">一、觀摩活動</td><td class="l">全國登山社團大會師</td><td class="l">116年10月辦理</td></tr>
+            <tr><td class="l">二、研習活動</td><td class="l">中部登山社團聯誼</td><td class="l">116年3月辦理</td></tr>
+            <tr><td class="l">三、康樂活動</td><td class="l">新春聯誼 ／ 會員聯誼</td><td class="l">116年2月辦理 ／ 116年8月辦理</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-sec="會員大會" data-title="監事會監察報告">
+    <div class="scroll">
+      <div class="sec-tag">會員大會</div>
+      <h1 class="t-main">114年度 監事會監察報告</h1>
+      <p>本協會自114年12月1日至115年11月30日止各項經費收支報表及理事會工作報告，業經本監事會逐一對照審核無訛，請全體會員代表惠予通過。</p>
+      <p>此致　陳亭君</p>
+      <p class="mt-0">第二十三屆第二次會員代表大會</p>
+      <div class="card leaf">
+        <p class="mt-0">常務監事：李勝發<br>監　　事：葉清水<br>監　　事：黃天賜<br>監　　事：陳怡華<br>監　　事：陳亭君</p>
+      </div>
+      <p class="center">中華民國 115 年 12 月 5 日</p>
+    </div>
+  </section>
+
+  <section class="page" data-sec="會員大會" data-title="116年第一季活動表">
+    <div class="scroll">
+      <div class="sec-tag">會員大會</div>
+      <h1 class="t-main">116年第一季<br>(1、2、3月) 活動表</h1>
+      
+      
+      <div class="act"><div class="act-h"><span class="lvl">A</span><span class="no">梯次 1530</span><span class="dt">1/2 (六)</span></div><h3>唐麻丹下蝴蝶谷</h3><dl><dt>標高</dt><dd>1305M</dd><dt>發車時間／地點</dt><dd>06:00 博愛公園</dd><dt>下車地點</dt><dd>裡冷</dd><dt>交通工具</dt><dd>中巴</dd><dt>費用（會員／會友）</dt><dd>1200/1300</dd><dt>領隊／嚮導</dt><dd>彭康鳳 0919-257333<br>陳朝安 0937-998677</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">會議</span><span class="dt">1/8 (五)</span></div><h3>領隊／嚮導 會議</h3><dl><dt>發車時間／地點</dt><dd>19:30 大自然</dd><dt>領隊／嚮導</dt><dd>陳朝安 0937-998677<br>劉碧紋 0928-651051</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="lvl">A</span><span class="no">梯次 1531</span><span class="dt">1/9 (六)~11 (一)</span></div><h3>老七佳石板屋聚落+棚集山 三日遊</h3><dl><dt>發車時間／地點</dt><dd>06:30 李科永圖書館</dd><dt>下車地點</dt><dd>春日鄉</dd><dt>交通工具</dt><dd>大巴</dd><dt>費用（會員／會友）</dt><dd>費用均攤</dd><dt>領隊／嚮導</dt><dd>李勝發 0921-991499<br>林治國 0916-716509</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="lvl">A</span><span class="no">梯次 1532</span><span class="dt">1/16 (六)~17 (日)</span></div><h3>技術組-柴山探洞（限額9名）</h3><dl><dt>發車時間／地點</dt><dd>06:00 博愛公園</dd><dt>下車地點</dt><dd>高雄柴山</dd><dt>交通工具</dt><dd>依報名人數而定</dd><dt>費用（會員／會友）</dt><dd>費用均攤</dd><dt>領隊／嚮導</dt><dd>何玲娜 0929-989168<br>徐恒銘 0911-983891</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="lvl">A</span><span class="no">梯次 1533</span><span class="dt">1/17 (日)</span></div><h3>加里山隘勇線賞楓行</h3><dl><dt>發車時間／地點</dt><dd>06:00 博愛公園</dd><dt>下車地點</dt><dd>南庄、泰安交界</dd><dt>交通工具</dt><dd>九人座</dd><dt>費用（會員／會友）</dt><dd>費用均攤</dd><dt>領隊／嚮導</dt><dd>甘君中 0935-069641<br>胡秋雲 0928-188230</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="lvl">A</span><span class="no">梯次 1534</span><span class="dt">1/23 (六)</span></div><h3>逍遙遊會慶 文山步道</h3><dl><dt>發車時間／地點</dt><dd>07:00 博愛公園</dd><dt>下車地點</dt><dd>118縣道登山口</dd><dt>交通工具</dt><dd>大巴</dd><dt>費用（會員／會友）</dt><dd>600</dd><dt>領隊／嚮導</dt><dd>彭康鳳 0919-257333<br>徐瑞蘭 0918-592273</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="lvl">B</span><span class="no">梯次 1535</span><span class="dt">1/31 (日)</span></div><h3>東洗水山連走上島山</h3><dl><dt>標高</dt><dd>2248M<br>1437M</dd><dt>發車時間／地點</dt><dd>06:00 博愛公園</dd><dt>下車地點</dt><dd>雪見遊客中心</dd><dt>交通工具</dt><dd>九人座</dd><dt>費用（會員／會友）</dt><dd>費用均攤</dd><dt>領隊／嚮導</dt><dd>彭康鳳 0919-257333<br>陳朝安 0937-998677</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">會議</span><span class="dt">2/13 (六)</span></div><h3>理監事會議暨 新春聯誼</h3><dl><dt>發車時間／地點</dt><dd>16:00<br>17:00</dd><dt>領隊／嚮導</dt><dd>彭康鳳 0919-257333<br>徐瑞蘭 0918-592273<br>胡秋琴 0952-168145</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="lvl">B</span><span class="no">梯次 1536</span><span class="dt">3/1 (一)</span></div><h3>加向縱走</h3><dl><dt>標高</dt><dd>1123M~1660M</dd><dt>發車時間／地點</dt><dd>05:30 博愛公園</dd><dt>下車地點</dt><dd>大坪林道</dd><dt>交通工具</dt><dd>九人座</dd><dt>費用（會員／會友）</dt><dd>費用均攤</dd><dt>領隊／嚮導</dt><dd>彭康鳳 0919-257333<br>陳朝安 0937-998677</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="lvl">A</span><span class="no">梯次 1537</span><span class="dt">3/6 (六)</span></div><h3>馬崙山</h3><dl><dt>標高</dt><dd>2305M</dd><dt>發車時間／地點</dt><dd>05:00 博愛公園</dd><dt>下車地點</dt><dd>馬崙登山口</dd><dt>交通工具</dt><dd>中巴</dd><dt>費用（會員／會友）</dt><dd>1200/1300</dd><dt>領隊／嚮導</dt><dd>呂常吉 0919-676174<br>陳秋貴 0921-370154</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="lvl">A</span><span class="no">梯次 1538</span><span class="dt">3/13 (六)</span></div><h3>忘憂森林走金柑樹山</h3><dl><dt>標高</dt><dd>2091M</dd><dt>發車時間／地點</dt><dd>05:30 博愛公園</dd><dt>下車地點</dt><dd>溪頭</dd><dt>交通工具</dt><dd>中巴</dd><dt>費用（會員／會友）</dt><dd>1200/1300</dd><dt>領隊／嚮導</dt><dd>徐瑞蘭 0918-592273<br>彭柏仁 0932-377612</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="lvl">A</span><span class="no">梯次 1539</span><span class="dt">3/19 (五)~20 (六)</span></div><h3>得恩亞納社區（台版合掌村）</h3><dl><dt>發車時間／地點</dt><dd>06:00 博愛公園</dd><dt>下車地點</dt><dd>文峰休息站</dd><dt>交通工具</dt><dd>中巴</dd><dt>費用（會員／會友）</dt><dd>費用均攤</dd><dt>領隊／嚮導</dt><dd>呂常吉 0919-676174<br>陳秋貴 0921-370154</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="lvl">A</span><span class="no">梯次 1540</span><span class="dt">3/27 (六)</span></div><h3>南港山(加碼-四獸山)（歐都納無痕山林-已額滿）</h3><dl><dt>標高</dt><dd>374M</dd><dt>發車時間／地點</dt><dd>06:30 博愛公園</dd><dt>下車地點</dt><dd>南港</dd><dt>交通工具</dt><dd>大巴</dd><dt>費用（會員／會友）</dt><dd>費用均攤</dd><dt>領隊／嚮導</dt><dd>彭康鳳 0919-257333<br>徐瑞蘭 0918-592273</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="lvl">A</span><span class="no">梯次 1541</span><span class="dt">3/28 (日)</span></div><h3>冷埤步道賞血藤花</h3><dl><dt>發車時間／地點</dt><dd>06:30 博愛公園</dd><dt>下車地點</dt><dd>宜蘭化育分校</dd><dt>交通工具</dt><dd>大巴</dd><dt>費用（會員／會友）</dt><dd>900/1000</dd><dt>領隊／嚮導</dt><dd>李勝發 0921-991499<br>林治國 0916-716509</dd></dl></div>
+    </div>
+  </section>
+
+  <section class="page" data-sec="財務" data-title="財務 ｜ 116年度財務預算表">
+    <div class="scroll">
+      <div class="sec-tag">財務</div>
+      <h1 class="t-main">116年度財務預算表</h1>
+      <p class="kicker">自 116 年 01 月 01 日至 116 年 12 月 31 日</p>
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th class="l">收入科目</th><th>全年預算</th><th>備註</th></tr></thead>
+          <tbody>
+            <tr><td class="l">一、會費收入</td><td></td><td></td></tr>
+            <tr><td class="l">　1、基本會員</td><td>180,000</td><td></td></tr>
+            <tr><td class="l">　2、新入會員</td><td>20,000</td><td></td></tr>
+            <tr><td class="l">二、活動收入</td><td>250,000</td><td></td></tr>
+            <tr><td class="l">三、其他收入</td><td>100,000</td><td></td></tr>
+            <tr><td class="l"><b>收入合計</b></td><td><b>550,000</b></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th class="l">支出科目</th><th>全年預算</th><th>備註</th></tr></thead>
+          <tbody>
+            <tr><td class="l">一、文具費</td><td>5,000</td><td></td></tr>
+            <tr><td class="l">二、印刷費</td><td>20,000</td><td></td></tr>
+            <tr><td class="l">三、郵電費</td><td>4,000</td><td></td></tr>
+            <tr><td class="l">四、婚喪喜慶費</td><td>8,000</td><td></td></tr>
+            <tr><td class="l">五、教育研習費</td><td>50,000</td><td></td></tr>
+            <tr><td class="l">六、會館水電雜費</td><td>48,000</td><td></td></tr>
+            <tr><td class="l">七、會員聯誼費</td><td>10,000</td><td></td></tr>
+            <tr><td class="l">八、登山器材設備</td><td>20,000</td><td></td></tr>
+            <tr><td class="l">九、會務設備</td><td>20,000</td><td></td></tr>
+            <tr><td class="l">十、設備零件及維護費</td><td>10,000</td><td></td></tr>
+            <tr><td class="l">十一、會員紀念品</td><td>50,000</td><td></td></tr>
+            <tr><td class="l">十二、會員大會</td><td>120,000</td><td></td></tr>
+            <tr><td class="l">十三、敘獎紀念品</td><td>100,000</td><td></td></tr>
+            <tr><td class="l">十四、友會慶典費</td><td>20,000</td><td></td></tr>
+            <tr><td class="l">十五、公關費</td><td>50,000</td><td></td></tr>
+            <tr><td class="l">十六、嚮導領隊會議專款</td><td>10,000</td><td></td></tr>
+            <tr><td class="l">十七、雜費</td><td>5,000</td><td></td></tr>
+            <tr><td class="l"><b>支出合計</b></td><td><b>550,000</b></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-sec="財務" data-title="115年度財務收支決算表">
+    <div class="scroll">
+      <div class="sec-tag">財務</div>
+      <h1 class="t-main">115年度財務收支決算表</h1>
+      <h2 class="t-sub">收入類</h2><div class="tw"><table class="t fin in"><thead><tr><th class="l">項目</th><th>預算數</th><th>決算數</th></tr></thead><tbody><tr><td class="l">一、會費收入</td><td class="r"></td><td class="r"></td></tr><tr><td class="l">　1、基本會員</td><td class="r">210,000</td><td class="r">162,000</td></tr><tr><td class="l">　2、新入會員</td><td class="r">20,000</td><td class="r">24,000</td></tr><tr><td class="l">　3、會員紀念品</td><td class="r"></td><td class="r">0</td></tr><tr><td class="l">　4、會員聯誼費</td><td class="r"></td><td class="r">0</td></tr><tr><td class="l">二、活動收入</td><td class="r">320,000</td><td class="r">178,444</td></tr><tr><td class="l">三、其他收入</td><td class="r">80,000</td><td class="r">188,058</td></tr><tr class="tot"><td class="l"><b>合計</b></td><td class="r"><b>630,000</b></td><td class="r"><b>552,502</b></td></tr></tbody></table></div><h2 class="t-sub">支出類</h2><div class="tw"><table class="t fin out"><thead><tr><th class="l">項目</th><th>預算數</th><th>決算數</th></tr></thead><tbody><tr><td class="l">一、文具費</td><td class="r">12,000</td><td class="r">201</td></tr><tr><td class="l">二、印刷費</td><td class="r">30,000</td><td class="r">38,742</td></tr><tr><td class="l">三、郵電費</td><td class="r">10,000</td><td class="r">4,560</td></tr><tr><td class="l">四、婚喪喜慶費</td><td class="r">10,000</td><td class="r">3,000</td></tr><tr><td class="l">五、教育研習費</td><td class="r">50,000</td><td class="r">50,000</td></tr><tr><td class="l">六、會館水電雜費</td><td class="r">48,000</td><td class="r">48,000</td></tr><tr><td class="l">七、會員聯誼費</td><td class="r">20,000</td><td class="r">0</td></tr><tr><td class="l">八、登山器材設備</td><td class="r">30,000</td><td class="r">0</td></tr><tr><td class="l">九、會務設備</td><td class="r">20,000</td><td class="r">18,870</td></tr><tr><td class="l">十、設備零件及維護費</td><td class="r">10,000</td><td class="r">0</td></tr><tr><td class="l">十一、會員紀念品</td><td class="r">50,000</td><td class="r">50,000</td></tr><tr><td class="l">十二、會員大會</td><td class="r">120,000</td><td class="r">120,000</td></tr><tr><td class="l">十三、敘獎紀念品</td><td class="r">120,000</td><td class="r">120,000</td></tr><tr><td class="l">十四、友會慶典費</td><td class="r">30,000</td><td class="r">31,600</td></tr><tr><td class="l">十五、公關費</td><td class="r">50,000</td><td class="r">50,000</td></tr><tr><td class="l">十六、嚮導領隊會議專款</td><td class="r">10,000</td><td class="r">10,000</td></tr><tr><td class="l">十七、雜費</td><td class="r">10,000</td><td class="r">0</td></tr><tr class="tot"><td class="l"><b>合計</b></td><td class="r"><b>630,000</b></td><td class="r"><b>544,973</b></td></tr></tbody></table></div>
+      <div class="card leaf">
+        <p class="mt-0">本年度結餘：7,529<br>上年度盈餘：130,183<br>本年度盈餘：137,712<br>定期存款：550,000</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-sec="財務" data-title="115年度贊助芳名錄">
+    <div class="scroll">
+      <div class="sec-tag">財務</div>
+      <h1 class="t-main">115年度贊助芳名錄</h1>
+      <p class="kicker">第23屆會員大會贊助名單</p>
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th>編號</th><th>收據號碼</th><th class="l">贊助芳名</th><th>金額</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>6051</td><td class="l">怡樂達通有限公司</td><td>2,000</td></tr>
+            <tr><td>2</td><td>6053</td><td class="l">黃國文</td><td>1,000</td></tr>
+            <tr><td>3</td><td>6054</td><td class="l">李三郎</td><td>1,000</td></tr>
+            <tr><td>4</td><td>6055</td><td class="l">甘永發</td><td>1,000</td></tr>
+            <tr><td>5</td><td>6056</td><td class="l">莊宗銘</td><td>5,000</td></tr>
+            <tr><td>6</td><td>6057</td><td class="l">葉國雄</td><td>1,000</td></tr>
+            <tr><td>7</td><td>6058</td><td class="l">甘君中</td><td>1,000</td></tr>
+            <tr><td>8</td><td>6059</td><td class="l">徐純淡</td><td>1,000</td></tr>
+            <tr><td>9</td><td>6060</td><td class="l">柳森凱</td><td>1,000</td></tr>
+            <tr><td>10</td><td>6061</td><td class="l">黃天賜</td><td>1,000</td></tr>
+            <tr><td>11</td><td>6062</td><td class="l">黎萬寶</td><td>2,000</td></tr>
+            <tr><td>12</td><td>6063</td><td class="l">彭康鳳</td><td>20,000</td></tr>
+            <tr><td>13</td><td>6064</td><td class="l">呂常吉</td><td>1,000</td></tr>
+            <tr><td>14</td><td>6065</td><td class="l">梁鎮源</td><td>1,000</td></tr>
+            <tr><td>15</td><td>6066</td><td class="l">伍巧霖</td><td>2,000</td></tr>
+            <tr><td>16</td><td>6067</td><td class="l">徐明昭</td><td>1,000</td></tr>
+            <tr><td>17</td><td>6068</td><td class="l">羅維寬</td><td>1,000</td></tr>
+            <tr><td>18</td><td>6069</td><td class="l">吳垠鈴</td><td>1,000</td></tr>
+            <tr><td>19</td><td>6070</td><td class="l">黃兆杰</td><td>1,000</td></tr>
+            <tr><td>20</td><td>6071</td><td class="l">徐悅倫</td><td>1,000</td></tr>
+            <tr><td>21</td><td>6072</td><td class="l">李東榮</td><td>3,000</td></tr>
+            <tr><td>22</td><td>6073</td><td class="l">魏秀琴</td><td>1,000</td></tr>
+            <tr><td>23</td><td>6074</td><td class="l">陳亭君</td><td>2,000</td></tr>
+            <tr><td>24</td><td>6075</td><td class="l">徐瑞蘭</td><td>2,000</td></tr>
+            <tr><td>25</td><td>6076</td><td class="l">陳秋貴</td><td>1,000</td></tr>
+            <tr><td>26</td><td>6078</td><td class="l">葉清水</td><td>1,000</td></tr>
+            <tr><td>27</td><td>6079</td><td class="l">中華民國山難救助會中區委員會</td><td>2,000</td></tr>
+            <tr><td>28</td><td>6080</td><td class="l">彭仲達</td><td>3,000</td></tr>
+            <tr><td>29</td><td>6081</td><td class="l">王志賢</td><td>1,000</td></tr>
+            <tr><td>30</td><td>6082</td><td class="l">賴進星</td><td>1,000</td></tr>
+            <tr><td>31</td><td>6083</td><td class="l">陳聰輝</td><td>1,000</td></tr>
+            <tr><td>32</td><td>6084</td><td class="l">蔡明從</td><td>3,000</td></tr>
+            <tr><td>33</td><td>6085</td><td class="l">天仁廚具有限公司</td><td>2,000</td></tr>
+            <tr><td>34</td><td>6086</td><td class="l">古承燁</td><td>1,000</td></tr>
+            <tr><td>35</td><td>6087</td><td class="l">張彩雲</td><td>1,000</td></tr>
+            <tr><td>36</td><td>6088</td><td class="l">李勝發</td><td>1,000</td></tr>
+            <tr><td>37</td><td>6089</td><td class="l">自強游泳協會</td><td>5,000</td></tr>
+            <tr><td>38</td><td>6090</td><td class="l">王春秋</td><td>1,000</td></tr>
+            <tr><td>39</td><td>6091</td><td class="l">曾能武</td><td>1,000</td></tr>
+            <tr><td>40</td><td>6092</td><td class="l">苗栗縣救難協會</td><td>5,000</td></tr>
+            <tr><td>41</td><td>6093</td><td class="l">陳水生</td><td>2,000</td></tr>
+            <tr><td>42</td><td>6094</td><td class="l">中港溪游泳協會</td><td>3,600</td></tr>
+            <tr><td>43</td><td>6095</td><td class="l">逍遙遊登山協會</td><td>20,000</td></tr>
+            <tr><td>44</td><td>6096</td><td class="l">成功體育用品社</td><td>3,000</td></tr>
+            <tr><td>45</td><td>6097</td><td class="l">水上救生救難協會</td><td>4,000</td></tr>
+            <tr><td>46</td><td>6099</td><td class="l">胡秋雲</td><td>1,000</td></tr>
+            <tr><td>47</td><td>廣告贊助商</td><td class="l">建榮銀樓</td><td>2,000</td></tr>
+            <tr><td>48</td><td></td><td class="l">天仁廚具</td><td>2,000</td></tr>
+            <tr><td>49</td><td></td><td class="l">誠穎電材有限公司</td><td>2,000</td></tr>
+            <tr><td>50</td><td></td><td class="l">成功運動生活館</td><td>2,000</td></tr>
+            <tr><td>51</td><td></td><td class="l">彩藝得</td><td>2,000</td></tr>
+            <tr><td>52</td><td></td><td class="l">悠遊山水</td><td>2,000</td></tr>
+            <tr><td>53</td><td></td><td class="l">玉山體育用品社</td><td>2,000</td></tr>
+            <tr><td>54</td><td></td><td class="l">和泰保經團隊</td><td>2,000</td></tr>
+            <tr><td>55</td><td></td><td class="l">方代書事務所</td><td>2,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card sun">
+        <p class="mt-0">小計：109,600（會員）＋ 26,000（廣告）<br><b>總計：135,600</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-sec="財務" data-title="115年度技術組活動財務表">
+    <div class="scroll">
+      <div class="sec-tag">財務</div>
+      <h1 class="t-main">115年度技術組<br>活動財務表</h1>
+      <div class="tw">
+        <table class="t fin tech">
+          <thead><tr><th>日期</th><th class="l">摘要</th><th>收入</th><th>支出</th><th>餘額</th></tr></thead>
+          <tbody>
+            <tr><td class="nw">1141201</td><td class="l">114年度結餘轉入</td><td class="r"></td><td class="r"></td><td class="r">331,305</td></tr>
+            <tr><td class="nw">1141206</td><td class="l">添購猴子爬樹10組</td><td class="r"></td><td class="r">1,500</td><td class="r">329,805</td></tr>
+            <tr><td class="nw">1141213</td><td class="l">中搜會費</td><td class="r"></td><td class="r">3,000</td><td class="r">326,805</td></tr>
+            <tr><td class="nw">1150111</td><td class="l">田美國小修樹枝公益活動餐費</td><td class="r"></td><td class="r">2,000</td><td class="r">324,805</td></tr>
+            <tr><td class="nw">1150120</td><td class="l">攀樹用品(6M確保繩, 短繩, 三孔滑輪)</td><td class="r"></td><td class="r">4,510</td><td class="r">320,295</td></tr>
+            <tr><td class="nw">1150225</td><td class="l">購買攀樹吊床4900×2</td><td class="r"></td><td class="r">9,800</td><td class="r">310,495</td></tr>
+            <tr><td class="nw">1150225</td><td class="l">購買ASTA阿薩特Descender下降器RD2</td><td class="r"></td><td class="r">8,820</td><td class="r">301,675</td></tr>
+            <tr><td class="nw">1151110</td><td class="l">教育研習費撥入</td><td class="r">50,000</td><td class="r"></td><td class="r">351,675</td></tr>
+            <tr><td class="nw">1151111</td><td class="l">攀樹活動結束後聚餐</td><td class="r"></td><td class="r">3,580</td><td class="r">348,095</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card leaf"><p class="mt-0">115年第四季結餘：348,095</p></div>
+    </div>
+  </section>
+
+  <!-- 章節：清冊 -->
+  <section class="page divider" data-sec="清冊" data-title="裝備清冊" data-toc="yes">
+    <div class="bg" style="background-image:url(img/ph08.jpg)"></div>
+    <div class="shade"></div>
+    <div class="scroll">
+      <div class="en">EQUIPMENT</div>
+      <div class="big">裝備清冊</div>
+      <p class="desc">總務組清冊 ・ 技術組裝備清冊</p>
+    </div>
+    <svg class="mtn" viewBox="0 0 480 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L100 40 L170 90 L260 22 L350 84 L430 46 L480 70 L480 120Z" fill="#0f3523"/></svg>
+  </section>
+
+  <section class="page" data-sec="清冊" data-title="總務組裝備清冊">
+    <div class="scroll">
+      <div class="sec-tag">清冊</div>
+      <h1 class="t-main">115年度 總務組<br>裝備清冊</h1>
+      <p class="kicker">盤點日：115.12.2 ｜ ★ 表示有調整（新購或報廢）</p>
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th>編號</th><th class="l">品項</th><th>現存數量</th><th class="l">遺失／淘汰 備註</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="l">公佈欄</td><td>1</td><td></td></tr>
+            <tr><td>2</td><td class="l">炊事帳</td><td>2</td><td></td></tr>
+            <tr><td>3</td><td class="l">更衣帳</td><td>2</td><td></td></tr>
+            <tr><td>4</td><td class="l">帳篷</td><td>8</td><td></td></tr>
+            <tr><td>5</td><td class="l">插式鐵旗杆</td><td>18</td><td></td></tr>
+            <tr><td>6</td><td class="l">白鐵旗杆</td><td>4</td><td></td></tr>
+            <tr><td>7</td><td class="l">營柱</td><td>4</td><td></td></tr>
+            <tr><td>8</td><td class="l">長桌</td><td>4</td><td></td></tr>
+            <tr><td>9</td><td class="l">塑膠椅</td><td>37</td><td></td></tr>
+            <tr><td>10</td><td class="l">垃圾桶</td><td>2</td><td></td></tr>
+            <tr><td>11</td><td class="l">畚斗</td><td>2</td><td></td></tr>
+            <tr><td>12</td><td class="l">黃色旗座</td><td>9</td><td></td></tr>
+            <tr><td>13</td><td class="l">灰色旗座</td><td>6</td><td></td></tr>
+            <tr><td>14</td><td class="l">大方型菜盤</td><td>6</td><td></td></tr>
+            <tr><td>15</td><td class="l">中方型菜盤</td><td>2</td><td></td></tr>
+            <tr><td>16</td><td class="l">小方型菜盤</td><td>1</td><td></td></tr>
+            <tr><td>17</td><td class="l">瓦斯爐具</td><td>1</td><td></td></tr>
+            <tr><td>18</td><td class="l">炒菜鍋</td><td>1</td><td></td></tr>
+            <tr><td>19</td><td class="l">茶桶</td><td>1</td><td></td></tr>
+            <tr><td>20</td><td class="l">大鍋</td><td>2</td><td></td></tr>
+            <tr><td>21</td><td class="l">大勺子</td><td>4</td><td></td></tr>
+            <tr><td>22</td><td class="l">大臉盆</td><td>4</td><td></td></tr>
+            <tr><td>23</td><td class="l">中臉盆</td><td>5</td><td></td></tr>
+            <tr><td>24</td><td class="l">小臉盆</td><td>8</td><td></td></tr>
+            <tr><td>25</td><td class="l">鐵夾子</td><td>5</td><td></td></tr>
+            <tr><td>26</td><td class="l">鍋鏟</td><td>1</td><td></td></tr>
+            <tr><td>27</td><td class="l">砧板</td><td>1</td><td></td></tr>
+            <tr><td>28</td><td class="l">平底鍋</td><td>1</td><td></td></tr>
+            <tr><td>30</td><td class="l">水袋</td><td>5</td><td></td></tr>
+            <tr><td>31</td><td class="l">長型會旗</td><td>40</td><td class="l">報廢5組</td></tr>
+            <tr><td>32</td><td class="l">方形會旗</td><td>25</td><td class="l">報廢5組</td></tr>
+            <tr><td>33</td><td class="l">大聲公</td><td>1</td><td></td></tr>
+            <tr><td>34</td><td class="l">醫藥箱</td><td>2</td><td></td></tr>
+            <tr><td>35</td><td class="l">路條</td><td>1500</td><td class="l">報廢500條</td></tr>
+            <tr><td>36</td><td class="l">會旗</td><td>25</td><td class="l">報廢2面</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-sec="清冊" data-title="技術組裝備清冊">
+    <div class="scroll">
+      <div class="sec-tag">清冊</div>
+      <h1 class="t-main">115年度 技術組<br>裝備清冊</h1>
+      <p class="kicker">盤點日：115.11.30 ｜ ★ 表示有調整（新購或報廢）</p>
+      <div class="tw">
+        <table class="t wide">
+          <thead><tr><th>序號</th><th class="l">裝備名稱</th><th>應有</th><th>實際</th><th class="l">備註</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="l">登山繩（主繩）</td><td>2</td><td>1</td><td class="l"></td></tr>
+            <tr><td>2</td><td class="l">11mm登山主繩_200M</td><td>1</td><td>1</td><td class="l"></td></tr>
+            <tr><td>3</td><td class="l">6mm普魯士繩_100M（部分已裁切）</td><td>1</td><td>1</td><td class="l"></td></tr>
+            <tr><td>4</td><td class="l">9.8mm 動力繩_60M（綠色）</td><td>1</td><td>1</td><td class="l"></td></tr>
+            <tr><td>5</td><td class="l">9mm 靜力繩_40M（紅色）</td><td>1</td><td>1</td><td class="l"></td></tr>
+            <tr><td>6</td><td class="l">9mm 靜力繩_30M（紅色）</td><td>1</td><td>1</td><td class="l"></td></tr>
+            <tr><td>7</td><td class="l">扁帶</td><td>20</td><td>15</td><td class="l">已申報遺失五條</td></tr>
+            <tr><td>8</td><td class="l">浮水繩 50M（黃色）</td><td>2</td><td>2</td><td class="l"></td></tr>
+            <tr><td>9</td><td class="l">腳蹬環 1M</td><td>5</td><td>5</td><td class="l"></td></tr>
+            <tr><td>10</td><td class="l">軟梯 3M</td><td>2</td><td>2</td><td class="l"></td></tr>
+            <tr><td>11</td><td class="l">繩鍊環</td><td>1</td><td>1</td><td class="l"></td></tr>
+            <tr><td>12</td><td class="l">岩盔（藍色&amp;紅色）</td><td>16</td><td>15</td><td class="l">岩盔已毀損一頂 申請報廢</td></tr>
+            <tr><td>13</td><td class="l">D型鈎環（保險）</td><td>20</td><td>15</td><td class="l"></td></tr>
+            <tr><td>14</td><td class="l">D型鈎環（快扣組）</td><td>1組6</td><td>1組6</td><td class="l"></td></tr>
+            <tr><td>15</td><td class="l">O型鈎環（保險）</td><td>7</td><td>7</td><td class="l"></td></tr>
+            <tr><td>16</td><td class="l">O型鈎環</td><td>8</td><td>7</td><td class="l">已申報遺失一個</td></tr>
+            <tr><td>17</td><td class="l">8字環（大）</td><td>2</td><td>2</td><td class="l"></td></tr>
+            <tr><td>18</td><td class="l">8字環（中）</td><td>2</td><td>2</td><td class="l"></td></tr>
+            <tr><td>19</td><td class="l">8字環（小）</td><td>21</td><td>21</td><td class="l"></td></tr>
+            <tr><td>20</td><td class="l">浮力衣</td><td>10</td><td>10</td><td class="l"></td></tr>
+            <tr><td>21</td><td class="l">固定式單向滑輪（紅色）</td><td>10</td><td>10</td><td class="l"></td></tr>
+            <tr><td>22</td><td class="l">雙軸雙滑輪（紅色）</td><td>1</td><td>1</td><td class="l"></td></tr>
+            <tr><td>23</td><td class="l">單軸雙滑輪（中型）</td><td>1</td><td>1</td><td class="l"></td></tr>
+            <tr><td>24</td><td class="l">單軸雙滑輪（大型）</td><td>1</td><td>1</td><td class="l"></td></tr>
+            <tr><td>25</td><td class="l">上升器（由馬）</td><td>5</td><td>5</td><td class="l"></td></tr>
+            <tr><td>26</td><td class="l">垂降器</td><td>1</td><td>1</td><td class="l"></td></tr>
+            <tr><td>27</td><td class="l">胸式上升器</td><td>2</td><td>2</td><td class="l"></td></tr>
+            <tr><td>28</td><td class="l">安全吊帶</td><td>26</td><td>25</td><td class="l">已申報遺失一組</td></tr>
+            <tr><td>29</td><td class="l">豬鼻子</td><td>7</td><td>7</td><td class="l"></td></tr>
+            <tr><td>30</td><td class="l">分力盤（大）</td><td>3</td><td>3</td><td class="l"></td></tr>
+            <tr><td>31</td><td class="l">分力盤（中）</td><td>3</td><td>3</td><td class="l"></td></tr>
+            <tr><td>32</td><td class="l">分力盤（小）</td><td>2</td><td>2</td><td class="l"></td></tr>
+            <tr><td>33</td><td class="l">指北針</td><td>31</td><td>3</td><td class="l">已申請報廢19個＋贈送9個</td></tr>
+            <tr><td>34</td><td class="l">全身式救援吊帶</td><td>6</td><td>6</td><td class="l"></td></tr>
+            <tr><td>35</td><td class="l">冰斧</td><td>1</td><td>1</td><td class="l"></td></tr>
+            <tr><td>36</td><td class="l">小背包</td><td>8</td><td>8</td><td class="l"></td></tr>
+            <tr><td>37</td><td class="l">裝備腰帶</td><td>2</td><td>2</td><td class="l"></td></tr>
+            <tr><td>38</td><td class="l">天幕（橘色）</td><td>1</td><td>1</td><td class="l"></td></tr>
+            <tr><td>39</td><td class="l">O環帶</td><td>5</td><td>4</td><td class="l">已申報遺失5個D型鉤環</td></tr>
+            <tr><td>40</td><td class="l">快扣2組（鈎環）</td><td>12</td><td>12</td><td class="l"></td></tr>
+            <tr><td>41</td><td class="l">攀樹繩＋豆袋組</td><td>2組</td><td>2組</td><td class="l"></td></tr>
+            <tr><td>42</td><td class="l">水過濾器</td><td>1組</td><td>1組</td><td class="l"></td></tr>
+            <tr><td>43</td><td class="l">Olympus TG-6 防水相機</td><td>1組</td><td>1組</td><td class="l"></td></tr>
+            <tr><td>44</td><td class="l">客廳帳</td><td>4組</td><td>4組</td><td class="l"></td></tr>
+            <tr><td>45</td><td class="l">岩盔（白色）</td><td>10</td><td>10</td><td class="l">111年度新購</td></tr>
+            <tr><td>46</td><td class="l">繩袋（大中小工具袋）</td><td>11</td><td>11</td><td class="l">111年度新購</td></tr>
+            <tr><td>47</td><td class="l">攀岩吊帶（S×2, M×7, L×6）</td><td>15</td><td>15</td><td class="l">112年度新購</td></tr>
+            <tr><td>48</td><td class="l">洗繩器</td><td>1</td><td>1</td><td class="l">113年度新購</td></tr>
+            <tr><td>49</td><td class="l">猴子爬樹共30組</td><td>30</td><td>30</td><td class="l">114年度新購</td></tr>
+            <tr><td>50</td><td class="l">安全短繩 12mm 確保繩</td><td>1</td><td>1</td><td class="l">115年度新購</td></tr>
+            <tr><td>51</td><td class="l">耐高溫雙眼短繩</td><td>1</td><td>1</td><td class="l">115年度新購</td></tr>
+            <tr><td>52</td><td class="l">三孔滑輪</td><td>1</td><td>1</td><td class="l">115年度新購</td></tr>
+            <tr><td>53</td><td class="l">攀岩吊床</td><td>2</td><td>2</td><td class="l">115年度新購</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">★ 衛星電話 113 年已申請報廢。</p>
+    </div>
+  </section>
+
+  <!-- 章節：活動與人物 -->
+  <section class="page divider" data-sec="活動與人物" data-title="活動與人物" data-toc="yes">
+    <div class="bg" style="background-image:url(img/ph11.jpg)"></div>
+    <div class="shade"></div>
+    <div class="scroll">
+      <div class="en">ACTIVITIES &amp; PEOPLE</div>
+      <div class="big">活動與人物</div>
+      <p class="desc">活動總攬 ・ 百岳英雄 ・ 名人堂 ・ 山林隨筆 ・ 山林教育</p>
+    </div>
+    <svg class="mtn" viewBox="0 0 480 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L100 40 L170 90 L260 22 L350 84 L430 46 L480 70 L480 120Z" fill="#0f3523"/></svg>
+  </section>
+
+  <!-- 活動與人物：狂賀 -->
+  <section class="page" data-sec="活動與人物" data-title="狂賀">
+    <div class="scroll">
+      <div class="sec-tag">活動與人物</div>
+      <h1 class="t-main">狂賀</h1>
+      <div class="kicker">115 年度</div>
+      <h2 class="t-sub">※ 完百英雄</h2>
+      <div class="card"><div class="rk"><div class="r1"><span class="nm">魏秀琴</span><b>小姐</b></div><div class="r1"><span class="nm">柳森凱</span><b>先生</b></div></div></div>
+      <h2 class="t-sub">※ 鴛鴦獎 首席</h2>
+      <div class="card sun"><div class="pairs"><div class="pr"><span class="nm">呂常吉</span><i>◎</i><span class="nm">毛玉婷</span><b>25 次</b></div></div></div>
+      <h2 class="t-sub">※ 勤登獎 前3名</h2>
+      <div class="card sun">
+        <div class="rk"><div class="r1"><i>第1名</i><span class="nm">呂常吉</span><b>38 點</b></div><div class="r1"><i>第1名</i><span class="nm">毛玉婷</span><b>38 點</b></div><div class="r1"><i>第2名</i><span class="nm">彭康鳳</span><b>35 點</b></div><div class="r1"><i>第3名</i><span class="nm">陳秋貴</span><b>34 點</b></div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="page" data-sec="活動與人物" data-title="115年度（114.12~115.11）活動總攬">
+    <div class="scroll">
+      <div class="sec-tag">活動與人物</div>
+      <h1 class="t-main">115年度（114.12~115.11）活動總攬</h1>
+      <p class="kicker">統計：劉碧紋</p>
+      
+      <div class="act"><div class="act-h"><span class="no">第 1 號</span><span class="dt">活動編號 1461</span><span class="dt">11/14(五)~16(日)</span></div><h3>大霸群峰（11/14-11/16大霸群峰因山屋未抽中，提前為10/26-10/28又因天候不佳而取消!）</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 2 號</span><span class="dt">活動編號 1462</span><span class="dt">11/22(六)~23(日)</span></div><h3>笠頂山+尾寮山</h3><dl><dt>參加人數</dt><dd>44</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 3 號</span><span class="dt">活動編號 1464</span><span class="dt">11/29(六)</span></div><h3>五茶縱走(逆走)</h3><dl><dt>參加人數</dt><dd>20</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 4 號</span><span class="dt">活動編號 1466</span><span class="dt">12/6(六)~7(日)</span></div><h3>技術組-野營體驗-加里山(限25名)／教練：何玲娜、徐恒銘</h3><dl><dt>參加人數</dt><dd>20</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 5 號</span><span class="dt">活動編號 1468</span><span class="dt">12/14(日)</span></div><h3>霞喀羅大山(石鹿大山)</h3><dl><dt>參加人數</dt><dd>24</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 6 號</span><span class="dt">活動編號 1469</span><span class="dt">12/20(六)</span></div><h3>桃園逍遙遊會慶(湖口老街、仁和步道、金獅步道)</h3><dl><dt>參加人數</dt><dd>41</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 7 號</span><span class="dt">活動編號 1470</span><span class="dt">12/27(六)~28(日)</span></div><h3>羅馬縱走(加-烏尖岩、軍艦岩縱走)</h3><dl><dt>參加人數</dt><dd>25</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 8 號</span><span class="dt">活動編號 1471</span><span class="dt">12/31(三)~1/1(四)</span></div><h3>跨年活動-嘉義-太平雲梯(因人數不足,取消~)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 9 號</span><span class="dt">活動編號 1472</span><span class="dt">1/4(日)</span></div><h3>技術組-樹攀活動</h3><dl><dt>參加人數</dt><dd>24</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 10 號</span><span class="dt">活動編號 1473</span><span class="dt">1/10(六)</span></div><h3>太平山山毛櫸步道</h3><dl><dt>參加人數</dt><dd>26</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 11 號</span><span class="dt">活動編號 1474</span><span class="dt">1/17(六)~18(日)</span></div><h3>技術組-柴山探洞</h3><dl><dt>參加人數</dt><dd>9</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 12 號</span><span class="dt">活動編號 1475</span><span class="dt">1/23(五)~25(日)</span></div><h3>台灣極西、極南遊兩極</h3><dl><dt>參加人數</dt><dd>21</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 13 號</span><span class="dt">活動編號 1476</span><span class="dt">1/24(六)</span></div><h3>百川山</h3><dl><dt>參加人數</dt><dd>16</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 14 號</span><span class="dt">活動編號 1477</span><span class="dt">2/1(日)</span></div><h3>關西赤獅馬連走</h3><dl><dt>參加人數</dt><dd>38</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 15 號</span><span class="dt">活動編號 1478</span><span class="dt">2/8(日)</span></div><h3>基那吉山</h3><dl><dt>參加人數</dt><dd>20</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 16 號</span><span class="dt">活動編號 1479</span><span class="dt">2/27(五)~28(六)</span></div><h3>芽丁野溪溫泉(因天候不佳,取消~)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 17 號</span><span class="dt">活動編號 1480</span><span class="dt">3/7(六)~8(日)</span></div><h3>中部登山社團聯誼【露營活動】</h3><dl><dt>參加人數</dt><dd>25</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 18 號</span><span class="dt">活動編號 1481</span><span class="dt">3/14(六)</span></div><h3>烏桶縱走</h3><dl><dt>參加人數</dt><dd>25</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 19 號</span><span class="dt">活動編號 1482</span><span class="dt">3/21(六) ~22(日)</span></div><h3>松羅湖</h3><dl><dt>參加人數</dt><dd>23</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 20 號</span><span class="dt">活動編號 1483</span><span class="dt">3/21(六)~22(日)</span></div><h3>阿里山賞櫻遊</h3><dl><dt>參加人數</dt><dd>39</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 21 號</span><span class="dt">活動編號 1484</span><span class="dt">3/28(六)~30(一)</span></div><h3>馬祖行之雙竿坵</h3><dl><dt>參加人數</dt><dd>40</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 22 號</span><span class="dt">活動編號 1485</span><span class="dt">4/12(日)</span></div><h3>竹筍季聯誼餐會-三義-關刀山</h3><dl><dt>參加人數</dt><dd>88</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 23 號</span><span class="dt">活動編號 1486</span><span class="dt">4/15(三)~19(日)</span></div><h3>韓國-濟州島-漢拏山</h3><dl><dt>參加人數</dt><dd>30</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 24 號</span><span class="dt">活動編號 1487</span><span class="dt">4/18(六)</span></div><h3>白沙屯媽祖進香活動</h3><dl><dt>參加人數</dt><dd>38</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 25 號</span><span class="dt">活動編號 1488</span><span class="dt">4/19(日)</span></div><h3>五峰雲霧步道上鵝公髻山</h3><dl><dt>參加人數</dt><dd>25</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 26 號</span><span class="dt">活動編號 1489</span><span class="dt">4/25(六)</span></div><h3>加里山前山隘勇線古道、騰龍山、石壁群8字型縱走(因天候不佳,取消~)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 27 號</span><span class="dt">活動編號 1490</span><span class="dt">4/30(四)~5/3(日)</span></div><h3>三叉、向陽、嘉明湖 ps.傳統路線向陽遊樂區進,須抽籤.(未中籤)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 28 號</span><span class="dt">活動編號 1491</span><span class="dt">5/2(六)</span></div><h3>三員縱走</h3><dl><dt>參加人數</dt><dd>28</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 29 號</span><span class="dt">活動編號 1492</span><span class="dt">5/14(四)</span></div><h3>合歡山賞高山杜鵑</h3><dl><dt>參加人數</dt><dd>25</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 30 號</span><span class="dt">活動編號 1493</span><span class="dt">5/17(日)</span></div><h3>凌空廊道上尖石山</h3><dl><dt>參加人數</dt><dd>25</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 31 號</span><span class="dt">活動編號 1494</span><span class="dt">5/23(六)~24(日)</span></div><h3>平多縱走</h3><dl><dt>參加人數</dt><dd>21</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 32 號</span><span class="dt">活動編號 1495</span><span class="dt">5/30(六)</span></div><h3>橫沙笛連走</h3><dl><dt>參加人數</dt><dd>25</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 33 號</span><span class="dt">活動編號 1496</span><span class="dt">6/6(六)~7(日)</span></div><h3>獵人古道+神阿縱走(因天候因素延至12/19~20)</h3><dl><dt>參加人數</dt><dd>—</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 34 號</span><span class="dt">活動編號 1497</span><span class="dt">6/14(日)~15(一)</span></div><h3>南橫二星+溪頭山［原:6/13~15，後改6/14~15又因天候因素延為8/16~17］</h3><dl><dt>參加人數</dt><dd>—</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 35 號</span><span class="dt">活動編號 1498</span><span class="dt">6/19(五)~22(一)</span></div><h3>戒茂斯上嘉明湖(回程順走三叉山、向陽山)</h3><dl><dt>參加人數</dt><dd>16</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 36 號</span><span class="dt">活動編號 1499</span><span class="dt">6/21(日)</span></div><h3>德芙蘭上東卯山</h3><dl><dt>參加人數</dt><dd>16</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 37 號</span><span class="dt">活動編號 1500</span><span class="dt">6/27(六)</span></div><h3>技術組溯溪活動-風美溪(因颱風將近,溪水暴漲,行程取消)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 38 號</span><span class="dt">活動編號 1501</span><span class="dt">7/4(六)~9(四)</span></div><h3>新康下瓦拉米</h3><dl><dt>參加人數</dt><dd>7</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 39 號</span><span class="dt">活動編號 1502</span><span class="dt">7/12(日)</span></div><h3>技術組 室內抱石攀岩活動(8人以上成團)(因報名人數不足,取消)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 40 號</span><span class="dt">活動編號 1503</span><span class="dt">7/18(六)~19(日)</span></div><h3>合歡越嶺小完美谷(因天候因素 行程取消)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 41 號</span><span class="dt">活動編號 1504</span><span class="dt">7/25(六)~26(日)</span></div><h3>會員聯誼-協雲宮(睡大禮堂或通鋪免帳篷)</h3><dl><dt>參加人數</dt><dd>75</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 42 號</span><span class="dt">活動編號 1505</span><span class="dt">8/1(六)</span></div><h3>金劍縱走+圓山下午茶+兆元宴</h3><dl><dt>參加人數</dt><dd>40</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 43 號</span><span class="dt">活動編號 1506</span><span class="dt">8/9(日)</span></div><h3>南插天山(因未中籤,無法成行)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 44 號</span><span class="dt">活動編號 1507</span><span class="dt">8/15(六)</span></div><h3>加里山前山隘勇線古道、騰龍山、石壁群縱走</h3><dl><dt>參加人數</dt><dd>26</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 34 號</span><span class="dt">活動編號 1497</span><span class="dt">8/16(日)~17(一)</span></div><h3>南橫二星+溪頭山［原:6/13~15，後改6/14~15又因天候因素延為8/16~17（又因連日豪雨取消!）］</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 45 號</span><span class="dt">活動編號 1508</span><span class="dt">8/22(六)</span></div><h3>溪頭四姝-鳳凰山(因雨取消!)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 46 號</span><span class="dt">活動編號 1509</span><span class="dt">8/29(六)~30(日)</span></div><h3>太加縱走(因連日豪雨取消!)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 47 號</span><span class="dt">活動編號 1510</span><span class="dt">9/6(日)</span></div><h3>金柑樹山(原：筆架連峰,因天氣炎熱更改行程)(因連日豪雨取消!)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 48 號</span><span class="dt">活動編號 1511</span><span class="dt">9/13(日)</span></div><h3>屯野生台山、石麻達山、錦屏山連稜縱走</h3><dl><dt>參加人數</dt><dd>13</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 33 號</span><span class="dt">活動編號 1496</span><span class="dt">9/19(六)~20(日)</span></div><h3>獵人古道+神阿縱走(因天候因素延至12/19~20) 原:6/6(六)~7(日)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 49 號</span><span class="dt">活動編號 1512</span><span class="dt">9/19(六)~20(日)</span></div><h3>9/19台版羊角村+騎行向山自行車道(夜宿歐香民宿)<br>9/20泳渡日月潭(不下水為日月潭步道自由行)</h3><dl><dt>參加人數</dt><dd>26</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 50 號</span><span class="dt">活動編號 1513</span><span class="dt">9/22(二)~28(一)</span></div><h3>北越、沙壩、番西邦峰、下龍灣</h3><dl><dt>參加人數</dt><dd>28</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 51 號</span><span class="dt">活動編號 1514</span><span class="dt">9/19(六)~9/28(一)</span></div><h3>南三段(原:9/25~10/3提前為...)</h3><dl><dt>參加人數</dt><dd>7</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 52 號</span><span class="dt">活動編號 1516</span><span class="dt">10/11(日)</span></div><h3>南插天山</h3><dl><dt>參加人數</dt><dd>16</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 53 號</span><span class="dt">活動編號 1517</span><span class="dt">10/17(六)</span></div><h3>布奴加里山(探路後發覺路徑困難重重,且有蜂群出沒,決定取消!)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 54 號</span><span class="dt">活動編號 1518</span><span class="dt">10/18(日)~21(三)</span></div><h3>八大秀［原10/22(四)~25(日)］</h3><dl><dt>參加人數</dt><dd>9</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 55 號</span><span class="dt">活動編號 1519</span><span class="dt">10/23(五)~26(一)</span></div><h3>三叉、向陽、嘉明湖(因颱風取消)</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 56 號</span><span class="dt">活動編號 1520</span><span class="dt">10/31(六)~11/01(日)</span></div><h3>全國大會師</h3><dl><dt>參加人數</dt><dd>32</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 57 號</span><span class="dt">活動編號 1515</span><span class="dt">11/5(四)~7(六)</span></div><h3>奇萊主北(原10/4~6,因山屋未抽中,改期)因天候不佳，取消!</h3><dl><dt>參加人數</dt><dd>0</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 58 號</span><span class="dt">活動編號 1521</span><span class="dt">11/07~08</span></div><h3>梨山採果趣</h3><dl><dt>參加人數</dt><dd>25</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 59 號</span><span class="dt">活動編號 1522</span><span class="dt">11/14(六)</span></div><h3>巨足大會師-獅頭山</h3><dl><dt>參加人數</dt><dd>76</dd></dl></div>
+      <div class="act"><div class="act-h"><span class="no">第 60 號</span><span class="dt">活動編號 1523</span><span class="dt">11/15(日)~17(二)</span></div><h3>雪北完百慶</h3><dl><dt>參加人數</dt><dd>22</dd></dl></div>
+      <div class="card sun">
+        <p class="mt-0">115 年活動安排 60 項，因天候因素或其他等因素取消的有 15 項；成行活動 45 項，與會人次 1219 人次，平均每項活動與會人次近 27 人次。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-sec="活動與人物" data-title="百岳英雄 大殿堂">
+    <div class="scroll">
+      <div class="sec-tag">活動與人物</div>
+      <h1 class="t-main">百岳英雄 大殿堂</h1>
+      <p class="kicker">累計 51 位　★ 表示今年新增</p>
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th>序號</th><th>姓名</th><th>首登</th><th>完登</th><th>完登日期</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>賴啟良</td><td>大霸尖山</td><td>六順山</td><td class="nw">93.10.16</td></tr>
+            <tr><td>2</td><td>蔡明從</td><td>關山嶺山</td><td>閂山</td><td class="nw">93.11.11</td></tr>
+            <tr><td>3</td><td>殷誌隆</td><td>雪山東峰</td><td>奇萊主峰</td><td class="nw">95.07.08</td></tr>
+            <tr><td>4</td><td>周清田</td><td>伊澤山</td><td>合歡北峰</td><td class="nw">96.11.25</td></tr>
+            <tr><td>5</td><td>莊碧琴</td><td>庫哈諾辛山</td><td>志佳陽山</td><td class="nw">97.06.19</td></tr>
+            <tr><td>6</td><td>黃秀李</td><td>伊澤山</td><td>中央尖山</td><td class="nw">97.12.03</td></tr>
+            <tr><td>7</td><td>黃福財</td><td>伊澤山</td><td>中雪山</td><td class="nw">98.07.07</td></tr>
+            <tr><td>8</td><td>林瑞秋</td><td>玉山前峰</td><td>玉山北峰</td><td class="nw">98.11.23</td></tr>
+            <tr><td>9</td><td>黃兆杰</td><td>雪山</td><td>畢祿山</td><td class="nw">100.10.09</td></tr>
+            <tr><td>10</td><td>曾忠源</td><td>志佳陽山</td><td>六順山</td><td class="nw">104.11.1</td></tr>
+            <tr><td>11</td><td>陳朝安</td><td>石門山</td><td>六順山</td><td class="nw">107.01.01</td></tr>
+            <tr><td>12</td><td>彭勝明</td><td>志佳陽山</td><td>六順山</td><td class="nw">107.01.01</td></tr>
+            <tr><td>13</td><td>陳敏庭</td><td>大霸尖山</td><td>喀西帕南</td><td class="nw">107.11.01</td></tr>
+            <tr><td>14</td><td>梁鎮源</td><td>六順山</td><td>喀西帕南</td><td class="nw">107.11.01</td></tr>
+            <tr><td>15</td><td>黃國文</td><td>大霸尖山</td><td>玉山前峰</td><td class="nw">107.11.10</td></tr>
+            <tr><td>16</td><td>黎萬寶</td><td>合歡東峰</td><td>玉山前峰</td><td class="nw">107.11.10</td></tr>
+            <tr><td>17</td><td>吳秀美</td><td>南華山</td><td>無雙山</td><td class="nw">107.11.29</td></tr>
+            <tr><td>18</td><td>陳衛國</td><td>合歡東峰</td><td>無雙山</td><td class="nw">107.11.29</td></tr>
+            <tr><td>19</td><td>彭康鳳</td><td>合歡東峰</td><td>安東軍山</td><td class="nw">108.10.13</td></tr>
+            <tr><td>20</td><td>李勝發</td><td>大霸尖山</td><td>雪山北峰</td><td class="nw">108.11.09</td></tr>
+            <tr><td>21</td><td>羅維寬</td><td>合歡主峰</td><td>火石山</td><td class="nw">108.11.09</td></tr>
+            <tr><td>22</td><td>陳怡華</td><td>合歡主峰</td><td>火石山</td><td class="nw">108.11.09</td></tr>
+            <tr><td>23</td><td>陳忠明</td><td>合歡東峰</td><td>火石山</td><td class="nw">108.11.09</td></tr>
+            <tr><td>24</td><td>林金來</td><td>合歡北峰</td><td>無雙山</td><td class="nw">109.04.03</td></tr>
+            <tr><td>25</td><td>鄭雅丹</td><td>合歡西峰</td><td>喀西帕南山</td><td class="nw">110.10.09</td></tr>
+            <tr><td>26</td><td>謝明成</td><td>合歡主峰</td><td>甘藷峰</td><td class="nw">111.04.30</td></tr>
+            <tr><td>27</td><td>黃瑞雪</td><td>北大武</td><td>帕托魯</td><td class="nw">111.08.15</td></tr>
+            <tr><td>28</td><td>王春秋</td><td>合歡主峰</td><td>郡大山</td><td class="nw">111.01.22</td></tr>
+            <tr><td>29</td><td>胡燕玉</td><td>合歡主峰</td><td>郡大山</td><td class="nw">111.01.22</td></tr>
+            <tr><td>30</td><td>羅壬香</td><td>合歡北峰</td><td>合歡西峰</td><td class="nw">111.10.30</td></tr>
+            <tr><td>31</td><td>陳聰輝</td><td>奇萊南峰</td><td>中央尖山</td><td class="nw">111.11.11</td></tr>
+            <tr><td>32</td><td>陳秋貴</td><td>合歡東峰</td><td>中央尖山</td><td class="nw">111.11.10</td></tr>
+            <tr><td>33</td><td>李春庭</td><td>品田山</td><td>安東軍山</td><td class="nw">111.11.19</td></tr>
+            <tr><td>34</td><td>張錦山</td><td>玉山</td><td>甘藷峰</td><td class="nw">111.12.05</td></tr>
+            <tr><td>35</td><td>陳秀鳳</td><td>奇萊南峰</td><td>甘藷峰</td><td class="nw">111.12.05</td></tr>
+            <tr><td>36</td><td>徐明昭</td><td>奇萊主峰</td><td>甘藷峰</td><td class="nw">111.12.05</td></tr>
+            <tr><td>37</td><td>梁美琴</td><td>合歡北峰</td><td>甘藷峰</td><td class="nw">111.12.05</td></tr>
+            <tr><td>38</td><td>傅霞萍</td><td>合歡東峰</td><td>玉山東峰</td><td class="nw">112.05.29</td></tr>
+            <tr><td>39</td><td>陳偉嵩</td><td>玉山主峰</td><td>卓社大山</td><td class="nw">112.06.21</td></tr>
+            <tr><td>40</td><td>盧瑞琴</td><td>合歡東峰</td><td>能高安東軍山</td><td class="nw">112.07.05</td></tr>
+            <tr><td>41</td><td>徐錦盛</td><td>玉山主峰</td><td>喀西帕南山</td><td class="nw">111.12.04</td></tr>
+            <tr><td>42</td><td>蘇明仁</td><td>大霸尖山</td><td>火石山</td><td class="nw">112.10.23</td></tr>
+            <tr><td>43</td><td>林淑慧</td><td>合歡主峰</td><td>玉山前峰</td><td class="nw">112.06.04</td></tr>
+            <tr><td>44</td><td>邱佳炵</td><td>玉山西峰</td><td>新康山</td><td class="nw">112.07.24</td></tr>
+            <tr><td>45</td><td>張淑慧</td><td>合歡東峰</td><td>喀西帕南山</td><td class="nw">112.11.28</td></tr>
+            <tr><td>46</td><td>紀杏娥</td><td>奇萊主峰</td><td>郡大山</td><td class="nw">113.01.29</td></tr>
+            <tr><td>47</td><td>呂常吉</td><td>奇萊南峰</td><td>玉山西峰</td><td class="nw">114.10.22</td></tr>
+            <tr><td>48</td><td>毛玉婷</td><td>中雪山</td><td>玉山西峰</td><td class="nw">114.10.22</td></tr>
+            <tr><td>49</td><td>甘君中</td><td>玉山東峰</td><td>南華山</td><td class="nw">114.11.07</td></tr>
+            <tr><td>★50</td><td>魏秀琴</td><td>八通關山</td><td>無雙山</td><td class="nw">115.05.23</td></tr>
+            <tr><td>★51</td><td>柳森凱</td><td>南華山</td><td>雪山北峰</td><td class="nw">115.11.16</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-sec="活動與人物" data-title="巨足 名人堂">
+    <div class="scroll">
+      <div class="sec-tag">活動與人物</div>
+      <h1 class="t-main">巨足 名人堂</h1>
+      <p class="kicker">（取自歷年勤登獎、鴛鴦獎 前3名）</p>
+      <div class="card sun">
+        <p class="mt-0">挑戰進入名人廳堂　人生自是氣宇軒昂<br>堂前椅子輪流座　為何都是你在坐　且看明年換我入廳堂</p>
+      </div>
+      <h2 class="t-sub">勤登堂</h2>
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th>年度</th><th>排行</th><th>姓名</th><th>完成點數</th><th>備註</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="4">109年度</td><td>1</td><td>張錦山</td><td>46</td><td></td></tr>
+            <tr><td>2</td><td>魏秀琴</td><td>45</td><td></td></tr>
+            <tr><td rowspan="2">3</td><td>陳正富</td><td>40</td><td></td></tr>
+            <tr><td>何阿暖</td><td>40</td><td></td></tr>
+            <tr><td rowspan="3">110年度</td><td>1</td><td>林淑慧</td><td>33</td><td></td></tr>
+            <tr><td>2</td><td>張錦山</td><td>32</td><td></td></tr>
+            <tr><td>3</td><td>魏秀琴</td><td>29</td><td></td></tr>
+            <tr><td rowspan="3">111年度</td><td>1</td><td>張錦山</td><td>51</td><td></td></tr>
+            <tr><td>2</td><td>呂常吉</td><td>50</td><td></td></tr>
+            <tr><td>3</td><td>毛玉婷</td><td>49</td><td></td></tr>
+            <tr><td rowspan="3">112年度</td><td>●1</td><td>魏秀琴</td><td>58</td><td>最高紀錄</td></tr>
+            <tr><td>2</td><td>呂常吉</td><td>56</td><td></td></tr>
+            <tr><td>3</td><td>毛玉婷</td><td>55</td><td></td></tr>
+            <tr><td rowspan="4">113年度</td><td>1</td><td>呂常吉</td><td>42</td><td></td></tr>
+            <tr><td>2</td><td>彭康鳳</td><td>41</td><td></td></tr>
+            <tr><td>3</td><td>毛玉婷</td><td>40</td><td></td></tr>
+            <tr><td>3</td><td>陳秋貴</td><td>40</td><td></td></tr>
+            <tr><td rowspan="5">114年度</td><td rowspan="2">1</td><td>曾玉蘭</td><td rowspan="2">39</td><td></td></tr>
+            <tr><td>黃天賜</td><td></td></tr>
+            <tr><td>2</td><td>彭康鳳</td><td>38</td><td></td></tr>
+            <tr><td rowspan="2">3</td><td>王志賢</td><td rowspan="2">37</td><td></td></tr>
+            <tr><td>呂常吉</td><td></td></tr>
+            <tr><td rowspan="3">115年度</td><td>1</td><td>呂常吉</td><td>38</td><td></td></tr>
+            <tr><td>2</td><td>毛玉婷</td><td>38</td><td></td></tr>
+            <tr><td>3</td><td>彭康鳳</td><td>35</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 class="t-sub">鴛鴦堂</h2>
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th>年度</th><th>排行</th><th>鴛鴦姓名</th><th>完成次數</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="3">109年度</td><td>1</td><td>陳正富 ◎ 何阿暖</td><td>33</td></tr>
+            <tr><td>2</td><td>曾能武 ◎ 林素鈺</td><td>28</td></tr>
+            <tr><td>3</td><td>呂常吉 ◎ 毛玉婷</td><td>27</td></tr>
+            <tr><td rowspan="4">110年度</td><td>1</td><td>陳正富 ◎ 何阿暖</td><td>22</td></tr>
+            <tr><td>1</td><td>呂常吉 ◎ 毛玉婷</td><td>22</td></tr>
+            <tr><td>2</td><td>曾能武 ◎ 林素鈺</td><td>17</td></tr>
+            <tr><td>3</td><td>蕭政濱 ◎ 黃桂鳳</td><td>15</td></tr>
+            <tr><td rowspan="3">111年度</td><td>1</td><td>呂常吉 ◎ 毛玉婷</td><td>32</td></tr>
+            <tr><td>2</td><td>陳正富 ◎ 何阿暖</td><td>31</td></tr>
+            <tr><td>3</td><td>黃天賜 ◎ 胡秋琴</td><td>23</td></tr>
+            <tr><td rowspan="3">112年度</td><td>●1</td><td>呂常吉 ◎ 毛玉婷</td><td>38（最高紀錄）</td></tr>
+            <tr><td>2</td><td>陳正富 ◎ 何阿暖</td><td>32</td></tr>
+            <tr><td>3</td><td>黃天賜 ◎ 胡秋琴</td><td>30</td></tr>
+            <tr><td rowspan="3">113年度</td><td>1</td><td>呂常吉 ◎ 毛玉婷</td><td>31</td></tr>
+            <tr><td>2</td><td>陳正富 ◎ 何阿暖</td><td>25</td></tr>
+            <tr><td>3</td><td>黃天賜 ◎ 胡秋琴</td><td>22</td></tr>
+            <tr><td rowspan="4">114年度</td><td rowspan="2">1</td><td>黃天賜 ◎ 胡秋琴</td><td rowspan="2">23</td></tr>
+            <tr><td>呂常吉 ◎ 毛玉婷</td></tr>
+            <tr><td>2</td><td>葉國雄 ◎ 魏秀琴</td><td>18</td></tr>
+            <tr><td>3</td><td>蕭政濱 ◎ 黃桂鳳</td><td>17</td></tr>
+            <tr><td rowspan="4">115年度</td><td>1</td><td>呂常吉 ◎ 毛玉婷</td><td>25</td></tr>
+            <tr><td>2</td><td>蕭政濱 ◎ 黃桂鳳</td><td>17</td></tr>
+            <tr><td>3</td><td>黃天賜 ◎ 胡秋琴</td><td>16</td></tr>
+            <tr><td>3</td><td>葉國雄 ◎ 魏秀琴</td><td>16</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-sec="活動與人物" data-title="從奇萊南華到雪山北峰（一）">
+    <div class="scroll">
+      <div class="sec-tag">山林隨筆</div>
+      <h1 class="t-main">從奇萊南華到雪山北峰</h1>
+      <p class="kicker">文：柳森凱　｜　115年度完成百岳</p>
+      <figure class="mt-0">
+        <img src="img/hike1.jpg" alt="柳森凱登頂照片">
+        
+      </figure>
+      <p class="lead">十年百岳路，山林有情，感恩有你</p>
+      <p>2017年10月，從人生第一座百岳「奇萊南華」開始，開啟了我的登山旅程。當初只是抱著一顆喜愛山林、親近大自然的心，想走進高山，看看不一樣的風景，從來沒有想過有一天，自己竟然能夠完成百岳。沒想到，這一走就是將近十年的歲月，也走出了一段充滿挑戰、成長、感動與友情的人生旅程。</p>
+      <p>回首這段日子，從最初的一日行程、兩天、三天、四天，逐漸挑戰五天、六天、七天、十天的長程縱走，一步一腳印，慢慢累積體能、經驗與對高山的認識。從一開始的匆匆忙忙、連滾帶爬，到如今的從從容容、游刃有餘，這中間走過的路，並不是一帆風順。曾經跌跌撞撞，也曾疲憊不堪；有過體力的考驗，也有過面對天候與環境變化的挑戰。但正是這些一次又一次的磨練，讓自己逐漸成長，也讓我學會敬畏山林、尊重自然，更懂得量力而為、平安下山的重要。</p>
+      <p>這一路上，最值得感恩的，就是巨足登山協會這個溫暖的大家庭。首先，感謝康哥會長一路以來的支持、帶領與成全，讓我們有機會參與不同難度與型態的登山活動，逐步累積經驗、挑戰自我。感謝徐姐長期為每一次行程所付出的心力，從活動規劃、聯繫到各項細節安排，背後的辛勞與用心，大家都有目共睹。更要感謝明哥，每一次在山上的專業帶領、細心照顧與安全把關，讓我們能夠安心走在山徑之間，一步一步完成每一次挑戰。</p>
+    </div>
+  </section>
+
+  <section class="page" data-sec="活動與人物" data-title="從奇萊南華到雪山北峰（二）">
+    <div class="scroll">
+      <div class="sec-tag">山林隨筆</div>
+      <h1 class="t-main">從奇萊南華到雪山北峰（二）</h1>
+      <p class="kicker">文：柳森凱　｜　115年度完成百岳</p>
+      <div class="photo-pair">
+        <figure><img src="img/hike2.jpg" alt="登山照片"></figure>
+        <figure><img src="img/summit.jpg" alt="團體登頂合照"></figure>
+      </div>
+      <p>另外，也要特別感謝一路同行的好夥伴秋雲姐與順哥，承燁，傳興。這些年一起走過的山徑、一起流過的汗水、一起面對的風雨，以及攻頂後分享的喜悅，都成為生命中無比珍貴的回憶。當然，還有許許多多曾經同行的山友，雖然無法一一列名，但每一位都在我的登山歲月中留下了美好的印記。因為有你們的陪伴、鼓勵與扶持，讓原本孤單而艱辛的登山路，增添了許多溫暖與歡樂。</p>
+      <p>一直以來，我認為登山最珍貴的，不只是站上山頂的那一刻，而是沿途的風景、過程中的磨練，以及身邊那群願意一起走、一起努力、彼此照顧的夥伴。山頂的風景或許會隨著時間淡忘，但一起走過的點點滴滴，卻會深深留在心中。</p>
+      <p>2026年11月16日，終於站上了雪山北峰，也為自己的百岳旅程寫下了一個值得紀念的里程碑。從2017年10月奇萊南華的第一步，到九年後雪山北峰的圓滿完成，當站在山頂回望這一路的點點滴滴，心中除了喜悅與感動，更多的是感恩。這一百座山，不只是數字的累積，更是歲月、汗水、毅力與友情的見證。</p>
+      <p>未來，只要身體健康、體力許可，我依然會背起背包，繼續走向自己喜愛的山林。因為登山不只是為了抵達山頂，更是享受每一次出發的期待、沿途的美好，以及平安歸來的幸福。</p>
+      <div class="card leaf">
+        <p class="mt-0">「從一座山的開始，到一百座山的相遇；從一個人的憧憬，到一群人的陪伴。百岳路上，有你們真好；山林歲月，感恩一路有你。」</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-sec="活動與人物" data-title="像猴子一樣飛上樹梢！">
+    <div class="scroll">
+      <div class="sec-tag">山林教育</div>
+      <h1 class="t-main">像猴子一樣飛上樹梢！</h1>
+      <p class="lead">巨足登山協會走進田美國小，帶全校師生體驗人生第一次「攀樹大冒險」</p>
+      <p class="kicker">文／苗栗巨足登山協會 技術組組長 何玲娜</p>
+      <p class="note">活動日期：2026年11月11日<br>活動地點：苗栗縣南庄鄉田美國小</p>
+      <h2 class="t-sub">秋日森林裡的歡呼聲：一年級到六年級全員出動！</h2>
+      <p>2026年11月11日，秋風微涼、陽光正好，苗栗巨足登山協會與苗栗縣救難協會的教練群背起專業繩索、鉤環與安全吊帶，走進充滿山林氣息的苗栗縣南庄鄉「田美國小」，為全校一至六年級的小朋友帶來一場別開生面的「攀樹與猴子爬樹體驗活動」！</p>
+      <p>對絕大多數的孩子來說，這不僅是生平第一次穿上全套專業攀樹裝備，更是第一次用雙手雙腳與繩索的律動，親手把自己送往高聳的大樹樹冠層。活動才剛開始，樹林間就已經充滿了孩子們興奮的尖叫聲與加油打氣的歡笑聲。</p>
+      <figure>
+        <img src="img/tm1.jpg" alt="三條主繩齊發">
+        <figcaption>三條主繩齊發！田美國小的孩子們在巨足教練團一對一的嚴密確保下，一步步向高聳的樹梢邁進，展現初生之犢不畏虎的勇氣。</figcaption>
+      </figure>
+      <h2 class="t-sub">變身靈活小猴子！「攀樹」與「猴子爬樹」雙重挑戰</h2>
+      <p>為了讓不同年齡層、不同體能條件的學生都能玩得盡興又安全，協會團隊特別規劃了「傳統雙繩腳踏攀樹」與趣味十足的「猴子爬樹（Monkey Climb）」雙重關卡：</p>
+      <h3 class="t-h3">挑戰一：節奏與肌耐力的「專業繩索攀樹」</h3>
+      <p>孩子們戴上安全頭盔、扣緊坐式吊帶，跟著教練的口令「推繩結、踩腳環、站起來」，一寸一寸地往上推進。剛開始有些低年級的小朋友還抓不到訣竅，在半空中左右搖晃，但在教練溫柔的引導與同學們大聲喊著「加油！再兩步就到了！」的鼓舞下，一個個順利突破心防，成功觸摸到高處的樹枝，臉上綻放出無比驕傲的笑容。</p>
+      <h3 class="t-h3">挑戰二：手腳並用的「猴子爬樹體驗」</h3>
+      <p>另一側的「猴子爬樹」更是全場尖叫聲分貝最高的熱門區域！小朋友們彷彿化身林間的小猴子，手腳並用、靈活地沿著樹幹與輔助繩索向上竄升。每一次蹬腿、每一次抓握，都是對身體協調性與平衡感的絕佳考驗，許多孩子一落地就立刻排隊喊著：「我還要再爬一次！」</p>
+      <figure>
+        <img src="img/tm2.jpg" alt="出發前的小朋友">
+        <figcaption>出發前的興奮與安心！小朋友們穿戴好全套頭盔與安全吊帶，在教練細心檢查繩索裝備與老師的陪伴下，準備迎接人生第一次攀樹挑戰。</figcaption>
+      </figure>
+      <h2 class="t-sub">校長與老師也「撩落去」！全校同樂的戶外教育課</h2>
+      <p>這場活動最令人感動的畫面，莫過於田美國小的老師們與校長也紛紛換上裝備，親自加入攀樹行列！當平時在講台上授課的師長們雙腳離地、奮力往上攀爬時，樹下的小朋友們比自己爬樹還要激動，全場齊聲為校長和老師歡呼呐喊。</p>
+      <p>師生之間沒有了教室裡的距離感，取而代之的是在樹梢間互相打氣的溫暖情誼。對田美國小而言，這不僅是一堂好玩的體育課或戶外活動，更是一堂深刻的「生命與環境教育」——孩子們在親近校園大樹的過程中，學會了克服對高度的恐懼、理解團隊互助與確保安全的重要，也對每天陪伴他們成長的校園生態有了全新的視角與敬畏之心。</p>
+      <div class="photo-pair">
+        <figure>
+          <img src="img/tm3.jpg" alt="猴子爬樹的孩子">
+          <figcaption>（左）化身林間小猴子！孩子手腳並用踩著樹幹上的彩色岩點向上攀登，展現絕佳的協調性與勇氣。</figcaption>
+        </figure>
+        <figure>
+          <img src="img/tm4.jpg" alt="半空中的孩子">
+          <figcaption>（右）掛在半空中的燦爛笑容！成功克服高度恐懼、沿著繩索向上推進的成就感，全寫在孩子發自內心的笑臉上。</figcaption>
+        </figure>
+      </div>
+      <h2 class="t-sub">盼望一年兩次再相會，讓山林教育的種子持續發芽</h2>
+      <p>活動在下午圓滿落幕，每位小朋友都意猶未盡地分享著自己爬了多高、從樹上看下去的風景有多美。田美國小校長與師長們對苗栗巨足登山協會團隊的專業規劃、嚴謹安全確保以及滿滿的熱忱表達由衷感謝，更熱情向協會許願：「希望未來每年都能舉辦兩次這樣的攀樹活動，讓孩子們每個學期都能和大樹約會！」</p>
+      <p>看到孩子們發自內心的燦爛笑容，所有的架繩準備與汗水都化為最甜美的收穫。苗栗巨足登山協會未來也將持續秉持推廣山林教育與戶外安全的初心，與田美國小攜手同行，陪伴更多孩子在安全、快樂的環境中勇敢向上攀登，看見更寬廣的世界！</p>
+      <figure>
+        <img src="img/tm5.jpg" alt="校長與協會會長共同展示證書">
+        <figcaption>感謝有您！田美國小校長與巨足登山協會會長康哥代表共同展示紀念證書，全校師生齊聚樹下見證這堂難忘的戶外教育課。</figcaption>
+      </figure>
+      <figure>
+        <img src="img/tm6.jpg" alt="全校小朋友與校長合影">
+        <figcaption>滿滿的成就感！全校小朋友與校長開心高舉各自的攀樹體驗證書，相約未來一年兩會，繼續在樹梢上創造更多精彩故事。</figcaption>
+      </figure>
+      <figure>
+        <img src="img/tm7.jpg" alt="協會與救難協會教練合影">
+        <figcaption>感謝巨足登山協會與苗栗縣救難協會教練們無私的奉獻，為小朋友帶來美好的回憶！</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="page" data-sec="活動與人物" data-title="勤登獎與鴛鴦獎 說明">
+    <div class="scroll">
+      <div class="sec-tag">獎項說明</div>
+      <h1 class="t-main">勤登獎與鴛鴦獎 說明</h1>
+      <h2 class="t-sub">一、勤登獎</h2>
+      <ol class="num">
+        <li>需具本會會員資格，取最高點數前15名。</li>
+        <li>如遇第15名次數相同者，則全取。</li>
+        <li>勤登獎的計點方式是1天行程以1點計。</li>
+        <li>2～3天活動以2點計算，4天以上活動3點計算。（會員聯誼露營活動不計入）</li>
+      </ol>
+      <h2 class="t-sub">二、鴛鴦獎</h2>
+      <ol class="num">
+        <li>需具本會會員資格，且同時參加活動者。</li>
+        <li>取前5對，次數同者亦取。</li>
+        <li>本獎勵以參加次數計算，不是以點數計算。</li>
+      </ol>
+      <div class="card sun">
+        <p class="mt-0">★ 勤登獎最高紀錄 58 點，由魏秀琴小姐於 112 年所創，至今無人能超越。</p>
+        <p>★ 鴛鴦獎最高紀錄 38 次，由呂常吉與毛玉婷鴛鴦於 112 年所創，至今無人能超越。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page gallery" data-sec="活動花絮" data-title="活動花絮 (一)">
+    <div class="scroll">
+      <div class="sec-tag">活動花絮</div>
+      <h1 class="t-main sm">活動花絮（一）</h1>
+      <div class="gal g10"><img src="img/g01.jpg" alt="活動花絮" loading="lazy"><img src="img/g02.jpg" alt="活動花絮" loading="lazy"><img src="img/g03.jpg" alt="活動花絮" loading="lazy"><img src="img/g04.jpg" alt="活動花絮" loading="lazy"><img src="img/g05.jpg" alt="活動花絮" loading="lazy"><img src="img/g06.jpg" alt="活動花絮" loading="lazy"><img src="img/g07.jpg" alt="活動花絮" loading="lazy"><img src="img/g08.jpg" alt="活動花絮" loading="lazy"><img src="img/g09.jpg" alt="活動花絮" loading="lazy"><img src="img/g10.jpg" alt="活動花絮" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="page gallery" data-sec="活動花絮" data-title="活動花絮 (二)">
+    <div class="scroll">
+      <div class="sec-tag">活動花絮</div>
+      <h1 class="t-main sm">活動花絮（二）</h1>
+      <div class="gal g10"><img src="img/g11.jpg" alt="活動花絮" loading="lazy"><img src="img/g12.jpg" alt="活動花絮" loading="lazy"><img src="img/g13.jpg" alt="活動花絮" loading="lazy"><img src="img/g14.jpg" alt="活動花絮" loading="lazy"><img src="img/g15.jpg" alt="活動花絮" loading="lazy"><img src="img/g16.jpg" alt="活動花絮" loading="lazy"><img src="img/g17.jpg" alt="活動花絮" loading="lazy"><img src="img/g18.jpg" alt="活動花絮" loading="lazy"><img src="img/g19.jpg" alt="活動花絮" loading="lazy"><img src="img/g20.jpg" alt="活動花絮" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="page gallery" data-sec="活動花絮" data-title="活動花絮 (三)">
+    <div class="scroll">
+      <div class="sec-tag">活動花絮</div>
+      <h1 class="t-main sm">活動花絮（三）</h1>
+      <div class="gal g10"><img src="img/g21.jpg" alt="活動花絮" loading="lazy"><img src="img/g22.jpg" alt="活動花絮" loading="lazy"><img src="img/g23.jpg" alt="活動花絮" loading="lazy"><img src="img/g24.jpg" alt="活動花絮" loading="lazy"><img src="img/g25.jpg" alt="活動花絮" loading="lazy"><img src="img/g26.jpg" alt="活動花絮" loading="lazy"><img src="img/g27.jpg" alt="活動花絮" loading="lazy"><img src="img/g28.jpg" alt="活動花絮" loading="lazy"><img src="img/g29.jpg" alt="活動花絮" loading="lazy"><img src="img/g30.jpg" alt="活動花絮" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="page gallery" data-sec="活動花絮" data-title="活動花絮 (四)">
+    <div class="scroll">
+      <div class="sec-tag">活動花絮</div>
+      <h1 class="t-main sm">活動花絮（四）</h1>
+      <div class="gal g10"><img src="img/g31.jpg" alt="活動花絮" loading="lazy"><img src="img/g32.jpg" alt="活動花絮" loading="lazy"><img src="img/g33.jpg" alt="活動花絮" loading="lazy"><img src="img/g34.jpg" alt="活動花絮" loading="lazy"><img src="img/g35.jpg" alt="活動花絮" loading="lazy"><img src="img/g36.jpg" alt="活動花絮" loading="lazy"><img src="img/g37.jpg" alt="活動花絮" loading="lazy"><img src="img/g38.jpg" alt="活動花絮" loading="lazy"><img src="img/g39.jpg" alt="活動花絮" loading="lazy"><img src="img/g40.jpg" alt="活動花絮" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="page gallery" data-sec="活動花絮" data-title="活動花絮 (五)">
+    <div class="scroll">
+      <div class="sec-tag">活動花絮</div>
+      <h1 class="t-main sm">活動花絮（五）</h1>
+      <div class="gal g10"><img src="img/g41.jpg" alt="活動花絮" loading="lazy"><img src="img/g42.jpg" alt="活動花絮" loading="lazy"><img src="img/g43.jpg" alt="活動花絮" loading="lazy"><img src="img/g44.jpg" alt="活動花絮" loading="lazy"><img src="img/g45.jpg" alt="活動花絮" loading="lazy"><img src="img/g46.jpg" alt="活動花絮" loading="lazy"><img src="img/g47.jpg" alt="活動花絮" loading="lazy"><img src="img/g48.jpg" alt="活動花絮" loading="lazy"><img src="img/g49.jpg" alt="活動花絮" loading="lazy"><img src="img/g50.jpg" alt="活動花絮" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- 封底 -->
+  <section class="page cover" data-sec="封底" data-title="封底" data-toc="no">
+    <div class="scroll">
+      <div class="sky"></div>
+      <div class="inner">
+        <div class="seal" style="width:110px;height:110px;margin-bottom:18px"><img src="img/logo.jpg" alt="會徽"></div>
+        <div class="ttl" style="font-size:22px;letter-spacing:.12em">感恩的心　感謝有您</div>
+        <div class="meta">山林有情，感恩有你</div>
+        <div class="meta" style="margin-top:22px">苗栗縣巨足登山協會　115 年會刊</div>
+      </div>
+      <svg class="mtn" viewBox="0 0 480 170" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 170 L90 74 L160 122 L250 38 L340 112 L420 62 L480 102 L480 170Z" fill="#0f3523" opacity=".9"/>
+        <path d="M0 170 L120 104 L200 142 L300 92 L400 132 L480 112 L480 170Z" fill="#123d28"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="footbar" id="footbar">
+    <button id="prevBtn">← 上一頁</button>
+    <span id="pageNo">1 / 1</span>
+    <button id="nextBtn">下一頁 →</button>
+  </div>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('table.t td, table.t th').forEach(function(c){ var t=c.textContent.trim(); if (!c.classList.contains('l') && /\d/.test(t) && (!/[\u4e00-\u9fff]/.test(t) || t.length <= 6)) c.classList.add('num'); });
+  document.querySelectorAll('table.t').forEach(function(tb){ var hr=tb.tHead&&tb.tHead.rows[tb.tHead.rows.length-1]; if(!hr) return; var heads=[].map.call(hr.cells,function(x){return x.textContent;}); tb.querySelectorAll('td').forEach(function(c){ var t=c.textContent.trim(); var hd=heads[Math.min(c.cellIndex,heads.length-1)]||''; if (/姓名|會長|總幹事/.test(hd) && t.length<=14 && !/\d/.test(t)) c.classList.add('nm1'); if (/◎/.test(t) && t.length<=12) c.classList.add('nm1'); }); });
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var total = pages.length, cur = 0;
+  var progress = document.getElementById('progress');
+  var pageNo = document.getElementById('pageNo');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var topname = document.getElementById('topname');
+  var sheet = document.getElementById('sheet');
+  var tocList = document.getElementById('tocList');
+  var tocPage = document.getElementById('tocPage');
+
+  // 依頁面 data-sec / data-title 自動產生目錄
+  var lastSec = '';
+  pages.forEach(function(p, i){
+    var sec = p.getAttribute('data-sec') || '';
+    var title = p.getAttribute('data-title') || ('第 ' + (i+1) + ' 頁');
+    if (sec && sec !== lastSec && p.getAttribute('data-toc') !== 'no') {
+      var g = document.createElement('li');
+      g.innerHTML = '<span class="toc-group">' + sec + '</span>';
+      g.style.border = 'none';
+      tocList.appendChild(g);
+      var g2 = g.cloneNode(true); tocPage.appendChild(g2);
+      lastSec = sec;
+    }
+    if (p.getAttribute('data-toc') === 'no') return;
+    [tocList, tocPage].forEach(function(list){
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.innerHTML = '<span>' + title + '</span><span class="pg">' + (i+1) + '</span>';
+      a.addEventListener('click', function(){ go(i); closeSheet(); });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  });
+
+  function setActive(){
+    pages.forEach(function(p, i){
+      p.classList.remove('active','prev');
+      if (i === cur) p.classList.add('active');
+      else if (i < cur) p.classList.add('prev');
+    });
+    var sec = pages[cur].getAttribute('data-sec') || '會刊';
+    topname.textContent = '巨足登山協會 115 年會刊｜' + sec;
+    pageNo.textContent = (cur+1) + ' / ' + total;
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === total-1;
+    progress.style.width = ((cur+1)/total*100) + '%';
+    var sc = pages[cur].querySelector('.scroll');
+    if (sc) sc.scrollTop = 0;
+    try { history.replaceState(null, '', '#p' + (cur+1)); } catch(e){}
+  }
+  function go(i){
+    if (i < 0 || i >= total) return;
+    cur = i; setActive();
+  }
+  function openSheet(){ sheet.classList.add('open'); }
+  function closeSheet(){ sheet.classList.remove('open'); }
+
+  prevBtn.addEventListener('click', function(){ go(cur-1); });
+  nextBtn.addEventListener('click', function(){ go(cur+1); });
+  document.getElementById('tocBtn').addEventListener('click', openSheet);
+  document.getElementById('sheetClose').addEventListener('click', closeSheet);
+  document.getElementById('tapL').addEventListener('click', function(){ go(cur-1); });
+  document.getElementById('tapR').addEventListener('click', function(){ go(cur+1); });
+
+  // 左右滑動翻頁
+  var sx = 0, sy = 0, tracking = false;
+  var book = document.getElementById('book');
+  book.addEventListener('touchstart', function(e){
+    if (e.target.closest && e.target.closest('.tw')) { tracking = false; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+  }, {passive:true});
+  book.addEventListener('touchend', function(e){
+    if (!tracking) return; tracking = false;
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) go(cur+1); else go(cur-1);
+    }
+  }, {passive:true});
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') go(cur+1);
+    if (e.key === 'ArrowLeft') go(cur-1);
+    if (e.key === 'Escape') closeSheet();
+  });
+
+  // 由網址錨點回到上次頁面
+  var m = /#p(\d+)/.exec(location.hash || '');
+  if (m) cur = Math.min(total-1, Math.max(0, parseInt(m[1],10)-1));
+  setActive();
+})();
+</script>
+</body>
+</html>
